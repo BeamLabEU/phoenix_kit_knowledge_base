@@ -12,8 +12,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: lib/phoenix_kit_knowledge_base/web/index_live.ex:316
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1377
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1705
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1383
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1711
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1237
 #, elixir-autogen, elixir-format
 msgid "%{count} note"
@@ -21,69 +21,69 @@ msgid_plural "%{count} notes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1423
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1429
 #, elixir-autogen, elixir-format
 msgid "A name cannot contain %{characters}."
 msgstr ""
 
 #: lib/phoenix_kit_knowledge_base/errors.ex:52
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1426
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1432
 #, elixir-autogen, elixir-format
 msgid "A name cannot end with a dot."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1425
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1431
 #, elixir-autogen, elixir-format
 msgid "A name cannot start with a dot."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1806
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1807
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1812
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1813
 #, elixir-autogen, elixir-format
 msgid "Back to the list"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1785
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1791
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1782
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1788
 #, elixir-autogen, elixir-format
 msgid "Create folder"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1512
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1518
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1674
 #, elixir-autogen, elixir-format
 msgid "Dismiss"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1483
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1489
 #, elixir-autogen, elixir-format
 msgid "Everyone here"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1603
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1649
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1609
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1655
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2384
 #, elixir-autogen, elixir-format
 msgid "Folder"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1775
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1776
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1781
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1782
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2099
 #, elixir-autogen, elixir-format
 msgid "Folder name"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1417
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1423
 #, elixir-autogen, elixir-format
 msgid "Give it a name."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1892
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1898
 #, elixir-autogen, elixir-format
 msgid "Keep mine"
 msgstr ""
@@ -97,13 +97,13 @@ msgstr ""
 msgid "Knowledge Base"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1867
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1873
 #, elixir-autogen, elixir-format
 msgid "Move this note to the vault's trash?"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1869
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1870
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1875
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1876
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2033
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2055
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2319
@@ -112,44 +112,44 @@ msgstr ""
 msgid "Move to trash"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:770
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:776
 #, elixir-autogen, elixir-format
 msgid "Moved “%{title}” to the vault's trash."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1396
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1402
 #, elixir-autogen, elixir-format
 msgid "No note with this title here"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1395
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1401
 #, elixir-autogen, elixir-format
 msgid "No note with this title here yet — click to create it"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1761
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1767
 #, elixir-autogen, elixir-format
 msgid "No notes here yet."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1761
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1767
 #, elixir-autogen, elixir-format
 msgid "No notes here."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2030
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2038
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1584
 #, elixir-autogen, elixir-format
 msgid "Not saved"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1657
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1663
 #, elixir-autogen, elixir-format
 msgid "Note"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1076
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1084
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1082
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1090
 #, elixir-autogen, elixir-format
 msgid "Note %{number}"
 msgstr ""
@@ -159,18 +159,18 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1483
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1489
 #, elixir-autogen, elixir-format
 msgid "Only me"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1490
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1491
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1496
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1497
 #, elixir-autogen, elixir-format
 msgid "Open the whole vault"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1405
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1411
 #, elixir-autogen, elixir-format
 msgid "Open “%{title}”"
 msgstr ""
@@ -180,24 +180,24 @@ msgstr ""
 msgid "Rename"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2029
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2037
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1583
 #, elixir-autogen, elixir-format
 msgid "Saved"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1900
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1906
 #, elixir-autogen, elixir-format
 msgid "Show their version"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1898
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1904
 #, elixir-autogen, elixir-format
 msgid "Someone else changed this note."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1415
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1416
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1421
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1422
 #, elixir-autogen, elixir-format
 msgid "Something with that name is already here."
 msgstr ""
@@ -208,74 +208,74 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1884
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1890
 #, elixir-autogen, elixir-format
 msgid "Take theirs"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1428
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1434
 #, elixir-autogen, elixir-format
 msgid "That name is reserved by the operating system."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1427
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1433
 #, elixir-autogen, elixir-format
 msgid "That name is too long."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:456
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:976
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1128
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1293
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:462
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:982
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1134
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1299
 #, elixir-autogen, elixir-format
 msgid "That note was moved or deleted."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1430
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1436
 #, elixir-autogen, elixir-format
 msgid "These notes could not be set up."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1420
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1880
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1426
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1886
 #, elixir-autogen, elixir-format
 msgid "This note was changed somewhere else, so this edit was not saved."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1442
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1448
 #, elixir-autogen, elixir-format
 msgid "This notes panel's path is not usable: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1469
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1475
 #, elixir-autogen, elixir-format
 msgid "Whose notes"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1924
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1942
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1930
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1948
 #, elixir-autogen, elixir-format
 msgid "Write here. Link with [[Note title]], tag with #tag."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:823
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1181
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:829
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1187
 #, elixir-autogen, elixir-format
 msgid "You cannot change these notes."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1100
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1414
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1106
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1420
 #, elixir-autogen, elixir-format
 msgid "You cannot do that here."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1519
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1525
 #, elixir-autogen, elixir-format
 msgid "You do not have access to these notes."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1357
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1363
 #, elixir-autogen, elixir-format
 msgid "top level"
 msgstr ""
@@ -583,7 +583,7 @@ msgstr ""
 msgid "Linked markdown notes, organised into vaults."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2448
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2450
 #, elixir-autogen, elixir-format
 msgid "Linked mentions (%{count})"
 msgstr ""
@@ -593,7 +593,7 @@ msgstr ""
 msgid "Linked to, but not written yet."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2469
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2471
 #, elixir-autogen, elixir-format
 msgid "Links from this note"
 msgstr ""
@@ -651,12 +651,12 @@ msgid "My vaults"
 msgstr ""
 
 #: lib/phoenix_kit_knowledge_base/web/index_live.ex:224
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1670
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1676
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1646
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1652
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2098
 #, elixir-autogen, elixir-format
 msgid "New folder"
@@ -718,7 +718,7 @@ msgstr ""
 msgid "Nobody else has access."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2484
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2486
 #, elixir-autogen, elixir-format
 msgid "Not written yet"
 msgstr ""
@@ -734,7 +734,7 @@ msgstr ""
 msgid "Note moved to the trash."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1827
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1833
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2255
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2295
 #, elixir-autogen, elixir-format
@@ -756,7 +756,7 @@ msgstr ""
 msgid "Nothing here yet."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2452
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2454
 #, elixir-autogen, elixir-format
 msgid "Nothing links here yet."
 msgstr ""
@@ -1110,7 +1110,7 @@ msgstr ""
 
 #: lib/phoenix_kit_knowledge_base/vaults.ex:367
 #: lib/phoenix_kit_knowledge_base/vaults.ex:376
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1981
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1989
 #, elixir-autogen, elixir-format
 msgid "Unknown user"
 msgstr ""
@@ -1251,47 +1251,47 @@ msgstr ""
 msgid "Too many notes already have that name."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1928
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1934
 #, elixir-autogen, elixir-format
 msgid "Markdown. Saved as you type."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1845
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1851
 #, elixir-autogen, elixir-format
 msgid "Click to rename"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1671
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1677
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1672
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1678
 #, elixir-autogen, elixir-format
 msgid "Modified"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1708
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1745
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1714
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1751
 #, elixir-autogen, elixir-format
 msgid "Modified %{date}"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1846
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1852
 #, elixir-autogen, elixir-format
 msgid "Rename “%{title}”"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1628
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1629
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1634
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1635
 #, elixir-autogen, elixir-format
 msgid "Back"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:498
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:555
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:908
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1073
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:504
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:561
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:914
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1079
 #, elixir-autogen, elixir-format
 msgid "That folder was moved or deleted."
 msgstr ""

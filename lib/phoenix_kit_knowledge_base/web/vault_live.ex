@@ -2428,6 +2428,8 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
           debounce={500}
           readonly={not @can_write}
           gettext_backend={PhoenixKitKnowledgeBase.Gettext}
+          script_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:script) || ""}
+          style_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:style)}
         />
       </div>
     </article>
