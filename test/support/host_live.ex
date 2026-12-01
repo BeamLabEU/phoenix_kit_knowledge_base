@@ -9,6 +9,12 @@ defmodule PhoenixKitKnowledgeBase.Test.HostLive do
 
   alias PhoenixKitKnowledgeBase.Test.Repo
 
+  # What a host's own live session does so the CSP nonces of the session reach
+  # the connected process (core 3.10 and later).
+  if Code.ensure_loaded?(PhoenixKitWeb.CSP) do
+    on_mount(PhoenixKitWeb.CSP)
+  end
+
   @impl true
   def mount(_params, session, socket) do
     user =

@@ -42,6 +42,7 @@ lib/phoenix_kit_knowledge_base/
   errors.ex         every error reason → one translated sentence; `for_log/1`
   schemas/          five Ecto schemas, all `use PhoenixKit.SchemaPrefix`
   web/              three LiveViews, NotesPanel (the drop-in widget) + Components
+                    + CSP (the page's nonces, feature-detected from core)
 test/support/router.ex                   the admin pages routed for LiveViewTest, scope assigned
 scripts/smoke_http.exs                   renders every page as a logged-in user
 scripts/verify_links.exs                 link resolution against a real database
@@ -311,6 +312,42 @@ that app; what matters here:
 - Anything user-supplied that becomes a path goes through
   `Storage.validate_filename/1` (creates) or is accepted verbatim (indexing
   what already exists). Those two paths are deliberately asymmetric.
+
+## Content-Security-Policy
+
+A host may allow inline code by nonce only (`script-src 'self' 'nonce-…'`, and
+the same for `style-src`). Under such a policy:
+
+- **The module writes no inline `<script>`, `<style>` or event handler**, and
+  ships no JavaScript.
+- **Leaf renders an inline `<script>` and `<style>` of its own**, so every Leaf
+  render (the note view in `Web.VaultLive`, and `Web.NotesPanel`) passes
+  `script_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:script) || ""}` and
+  `style_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:style)}`.
+- **Render Leaf as `<.live_component module={Leaf}>`.** `style_nonce` is Leaf
+  0.13.5 and is not required (that floor would not resolve with core 3.5 and
+  3.6): through the live component an older Leaf ignores the assign, without a
+  warning, and puts `script_nonce` on both tags. `<Leaf.leaf_editor
+  style_nonce={…}>` declares its attributes and warns on Leaf before 0.13.5,
+  which fails `--warnings-as-errors`.
+- **`Web.CSP` is the only caller of core's `PhoenixKitWeb.CSP`** (core 3.10),
+  feature-detected: on an older core `nonce/1` is `nil` and the markup is as
+  without a policy. Never raise the core floor for it.
+- **The vault page renders Leaf on the first (dead) render** of
+  `…/notes/:id`, where the nonces are the ones core's plug read from the
+  request, and again once connected, where core's admin live session and the
+  `on_mount` of `use PhoenixKitWeb, :live_view` restore them. No view here is
+  embedded with `live_render/3`, and there is no `srcdoc` frame.
+- **The notes panel runs in the host's LiveView.** It opens a note only on an
+  event, so its Leaf always arrives as a patch. A host that places it outside
+  core's live sessions needs `session: {PhoenixKitWeb.CSP, :live_session, []}`
+  and `on_mount PhoenixKitWeb.CSP`, or the nonces are `nil` once connected.
+
+Guarded by `test/csp_inline_tags_test.exs` (sources: inline tags, handlers,
+both attributes on every Leaf render) and
+`test/integration/csp_nonce_test.exs` (the rendered pages with and without
+nonces; skipped, visibly, where the installed core or Leaf lacks the support —
+and, being `:integration`, not run without a database).
 
 ## Why there are no transactions
 

@@ -41,6 +41,12 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
   `%{leaf: message}` instead of in the host's `handle_info`. A component's
   `put_flash` never reaches the page, so every message is shown inline.
 
+  Under a nonce Content-Security-Policy the editor takes the nonces of the
+  host's LiveView process. A page outside core's live sessions gives its own
+  `session: {PhoenixKitWeb.CSP, :live_session, []}` and
+  `on_mount: [PhoenixKitWeb.CSP]` (core 3.10 and later), or the nonces are
+  `nil` once connected (`PhoenixKitKnowledgeBase.Web.CSP`).
+
   Every event checks access again (`Places.authorize/3`) and checks that what
   it names lies inside the panel's folder (`Places.within?/2`): the page is not
   trusted to have offered only what it was allowed to.
@@ -1946,6 +1952,8 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
         notify={{__MODULE__, @id}}
         gettext_backend={PhoenixKitKnowledgeBase.Gettext}
         autofocus={@just_created?}
+        script_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:script) || ""}
+        style_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:style)}
       />
     </article>
     """

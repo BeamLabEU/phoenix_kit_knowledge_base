@@ -8,6 +8,10 @@ defmodule PhoenixKitKnowledgeBase.Test.Router do
   bar) is not reproduced. What a page needs from it is the scope, which
   `ScopeHook` puts where core's `on_mount` would. The header toolbar is core's
   to render, so it is tested as a component instead.
+
+  Core's two halves of Content-Security-Policy support (core 3.10 and later)
+  are reproduced where the installed core has them: the plug that reads the
+  request's nonces and the live session that carries them to the socket.
   """
   use Phoenix.Router
 
@@ -15,14 +19,29 @@ defmodule PhoenixKitKnowledgeBase.Test.Router do
 
   alias PhoenixKitKnowledgeBase.Web.{IndexLive, MembersLive, VaultLive}
 
+  @core_csp? Code.ensure_loaded?(PhoenixKitWeb.CSP)
+  @live_session_opts [on_mount: PhoenixKitKnowledgeBase.Test.ScopeHook] ++
+                       if(@core_csp?,
+                         do: [session: {PhoenixKitWeb.CSP, :live_session, []}],
+                         else: []
+                       )
+
   pipeline :browser do
     plug(:fetch_session)
+
+    if @core_csp? do
+      plug(:put_csp_nonces)
+    end
+  end
+
+  if @core_csp? do
+    defp put_csp_nonces(conn, _opts), do: PhoenixKitWeb.CSP.put_nonces(conn)
   end
 
   scope "/phoenix_kit/admin/knowledge-base" do
     pipe_through(:browser)
 
-    live_session :kb_test, on_mount: PhoenixKitKnowledgeBase.Test.ScopeHook do
+    live_session :kb_test, @live_session_opts do
       live("/", IndexLive, :index)
       live("/:vault", VaultLive, :index)
       live("/:vault/members", MembersLive, :index)

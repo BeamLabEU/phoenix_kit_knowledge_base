@@ -51,6 +51,14 @@ tag, no `app.js` import.
 > `deps/leaf/priv/static/assets/leaf.js` yourself and load it before `app.js` —
 > the loader short-circuits when `window.LeafHooks.Leaf` already exists.
 
+Under a nonce-based Content-Security-Policy the editor is given the page's
+nonces (`phoenix_kit` 3.10 and later, `config :phoenix_kit,
+csp_nonce_assign_key: …`). A separate style nonce needs Leaf 0.13.5 or later,
+both the Hex package and the `leaf.js` the page serves: with a style nonce Leaf
+hands its inline styles to the hook, so an older `leaf.js` leaves the editor
+without its height. An older Leaf package has one nonce, the script one, for
+both of its inline tags.
+
 ## The storage model
 
 **Files are the source of truth. Postgres is a cache.**
@@ -243,6 +251,10 @@ one `CRM` vault with a folder per client.
   page fetches the first time the tree mounts for someone who may edit — so
   after upgrading core, run `mix phoenix_kit.update` as core asks, or the tree
   shows but nothing drags.
+- **Under a nonce Content-Security-Policy**, a page outside PhoenixKit's own
+  live sessions hands the nonces to the panel's editor with
+  `session: {PhoenixKitWeb.CSP, :live_session, []}` on its `live_session` and
+  `on_mount: [PhoenixKitWeb.CSP]` (`phoenix_kit` 3.10 and later).
 
 The panel polls (`poll`, default 5 s) because a component cannot subscribe to
 anything, and shows every message inline. See `PhoenixKitKnowledgeBase.Web.NotesPanel`.
