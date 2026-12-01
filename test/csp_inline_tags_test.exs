@@ -33,15 +33,26 @@ defmodule PhoenixKitKnowledgeBase.CSPInlineTagsTest do
   test "no inline <script> or <style> in lib/ is written without a nonce" do
     offenders =
       for path <- Path.wildcard("lib/**/*.{ex,heex}"),
-          {opening, number} <- tag_openings(path),
-          not String.contains?(opening, "src="),
-          not String.contains?(opening, "ColocatedHook"),
-          not (opening =~ "CSP.nonce("),
+          {opening, kind, number} <- tag_openings(path),
+          not covered_tag?(opening, kind),
           do: "#{path}:#{number}"
 
     assert offenders == [],
            "inline tags without a nonce (feature-detect `PhoenixKitWeb.CSP.nonce/1`, " <>
              "see AGENTS.md, \"Content-Security-Policy\"):\n" <> Enum.join(offenders, "\n")
+  end
+
+  defp covered_tag?(opening, kind) do
+    (kind == "script" and opening =~ ~r/\s(?:src\s*=|:type=\{Phoenix\.LiveView\.ColocatedHook\})/) or
+      opening =~ ~r/\snonce=\{(?:PhoenixKitKnowledgeBase\.Web\.)?CSP\.nonce\(:#{kind}\)\}/
+  end
+
+  test "an inline tag needs its own kind of nonce on the nonce attribute" do
+    assert covered_tag?("<style nonce={CSP.nonce(:style)}>", "style")
+    refute covered_tag?("<style nonce={CSP.nonce(:script)}>", "style")
+    refute covered_tag?("<script data-nonce={CSP.nonce(:script)}>", "script")
+    refute covered_tag?("<script data-src='editor'>", "script")
+    assert covered_tag?("<script src='/editor.js'>", "script")
   end
 
   # Leaf renders an inline `<style>` and `<script>` of its own, which the check above cannot
@@ -202,9 +213,10 @@ defmodule PhoenixKitKnowledgeBase.CSPInlineTagsTest do
   defp tag_openings(path) do
     source = path |> File.read!() |> markup_source()
 
-    for [{start, length}] <- Regex.scan(@tag_opening, source, return: :index, capture: :first) do
+    for [{start, length}, {kind_start, kind_length}] <-
+          Regex.scan(@tag_opening, source, return: :index) do
       line = source |> binary_part(0, start) |> String.split("\n") |> length()
-      {binary_part(source, start, length), line}
+      {binary_part(source, start, length), binary_part(source, kind_start, kind_length), line}
     end
   end
 

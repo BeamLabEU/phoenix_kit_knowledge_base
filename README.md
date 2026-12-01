@@ -53,7 +53,9 @@ tag, no `app.js` import.
 
 Under a nonce-based Content-Security-Policy the editor is given the page's
 nonces (`phoenix_kit` 3.10 and later, `config :phoenix_kit,
-csp_nonce_assign_key: …`). A separate style nonce needs Leaf 0.13.5 or later,
+csp_nonce_assign_key: …`). In the browser pipeline, run the plug that assigns
+the request nonces before `PhoenixKitWeb.Plugs.Integration` so the first
+HTTP render can use them. A separate style nonce needs Leaf 0.13.5 or later,
 both the Hex package and the `leaf.js` the page serves: with a style nonce Leaf
 hands its inline styles to the hook, so an older `leaf.js` leaves the editor
 without its height. An older Leaf package has one nonce, the script one, for
