@@ -88,11 +88,11 @@ defmodule PhoenixKitKnowledgeBase do
   sanitizer, so this module ships no JavaScript and asks the host for nothing
   beyond the dependency and a root path.
 
-  Note how Leaf's own bundle arrives: core's vendored `phoenix_kit.js`
-  registers a placeholder hook that lazy-loads `leaf.js` from jsDelivr on first
-  mount. That is core's mechanism, but it means the browser must be able to
-  reach the CDN and a strict `script-src` CSP must allow it. Loading a vendored
-  `leaf.js` before `app.js` short-circuits the loader. `css_sources/0` is declared so a host running core's Tailwind source
+  Leaf's own bundle arrives through core: core copies the installed Leaf's
+  `leaf.js` into the host's static assets and `phoenix_kit.js` loads it from
+  the host's own origin when an editor first mounts, so `script-src 'self'`
+  is enough (a CDN only with `config :phoenix_kit, library_cdn_fallback:
+  true`). `css_sources/0` is declared so a host running core's Tailwind source
   compiler picks up the classes used here.
 
   ## Installation

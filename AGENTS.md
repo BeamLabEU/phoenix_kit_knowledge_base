@@ -42,7 +42,6 @@ lib/phoenix_kit_knowledge_base/
   errors.ex         every error reason → one translated sentence; `for_log/1`
   schemas/          five Ecto schemas, all `use PhoenixKit.SchemaPrefix`
   web/              three LiveViews, NotesPanel (the drop-in widget) + Components
-                    + CSP (the page's nonces, feature-detected from core)
 test/support/router.ex                   the admin pages routed for LiveViewTest, scope assigned
 scripts/smoke_http.exs                   renders every page as a logged-in user
 scripts/verify_links.exs                 link resolution against a real database
@@ -149,8 +148,8 @@ that app; what matters here:
 
 **Core's components**
 
-> **The declared constraint is `>= 3.5.0 and < 4.0.0`**: floor 3.5.0, ceiling
-> open through every core 3.x. Core caps leaf at a tested minor, so when leaf
+> **The declared constraint is `>= 3.10.0 and < 4.0.0`**: floor 3.10.0 (for
+> `PhoenixKitWeb.CSP`, called directly), ceiling open through every core 3.x. Core caps leaf at a tested minor, so when leaf
 > is ahead of core, **the lock holds leaf back. That is correct; don't loosen
 > this floor to get leaf back** (a floor at or below 2.22.20, whose leaf
 > ceiling is open, lets `mix deps.update --all` "solve" it by backtracking
@@ -261,8 +260,13 @@ that app; what matters here:
 - **Visual and HTML modes are denied on purpose.** They round-trip through HTML,
   and YAML front matter is `---`-delimited — it would come back as a horizontal
   rule plus a paragraph, destroying every property.
-- Leaf's JS is lazy-loaded from jsDelivr by core's vendored `phoenix_kit.js`, not
-  bundled. It needs network and a permissive `script-src`.
+- Leaf's JS is not bundled here. Core (since 2.58, below the floor) copies the
+  installed Leaf's `leaf.js` into the host's `priv/static/assets/vendor/lib/`
+  and `phoenix_kit.js` loads it from the host's origin on first mount; jsDelivr
+  only with `library_cdn_fallback: true`. So the served `leaf.js` follows the
+  lock once the host recompiles or runs `mix phoenix_kit.update`. An earlier
+  version of these docs said "from jsDelivr, needs a permissive `script-src`",
+  which had been wrong since core 2.58.
 - **A `Leaf.Collab.Room` stops itself once you let it.** Leaf 0.6.0's
   `{:DOWN, …}` clause dropped the session and returned `{:noreply, …}` — no
   stop, no idle timeout — so a room outlived everyone in it; that is why
@@ -322,17 +326,18 @@ the same for `style-src`). Under such a policy:
   ships no JavaScript.
 - **Leaf renders an inline `<script>` and `<style>` of its own**, so every Leaf
   render (the note view in `Web.VaultLive`, and `Web.NotesPanel`) passes
-  `script_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:script) || ""}` and
-  `style_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:style)}`.
+  `script_nonce={PhoenixKitWeb.CSP.nonce(:script) || ""}` and
+  `style_nonce={PhoenixKitWeb.CSP.nonce(:style)}`.
 - **Render Leaf as `<.live_component module={Leaf}>`.** `style_nonce` is Leaf
-  0.13.5 and is not required (that floor would not resolve with core 3.5 and
-  3.6): through the live component an older Leaf ignores the assign, without a
+  0.13.5 and is not required (core 3.10 itself still admits Leaf back to 0.4,
+  so a host's lock may hold an older one): through the live component an older Leaf ignores the assign, without a
   warning, and puts `script_nonce` on both tags. `<Leaf.leaf_editor
   style_nonce={…}>` declares its attributes and warns on Leaf before 0.13.5,
   which fails `--warnings-as-errors`.
-- **`Web.CSP` is the only caller of core's `PhoenixKitWeb.CSP`** (core 3.10),
-  feature-detected: on an older core `nonce/1` is `nil` and the markup is as
-  without a policy. Never raise the core floor for it.
+- **Core's `PhoenixKitWeb.CSP` is called directly.** Until 0.3.0 the floor
+  was core 3.5 and a `Web.CSP` wrapper feature-detected it; the floor is 3.10
+  now and the wrapper is gone. With no policy configured `nonce/1` is `nil`
+  and the markup is as without one.
 - **The vault page renders Leaf on the first (dead) render** of
   `…/notes/:id`, where the nonces are the ones core's plug read from the
   request, and again once connected, where core's admin live session and the
@@ -346,7 +351,7 @@ the same for `style-src`). Under such a policy:
 Guarded by `test/csp_inline_tags_test.exs` (sources: inline tags, handlers,
 both attributes on every Leaf render) and
 `test/integration/csp_nonce_test.exs` (the rendered pages with and without
-nonces; skipped, visibly, where the installed core or Leaf lacks the support —
+nonces; skipped, visibly, where the installed Leaf has no `style_nonce` —
 and, being `:integration`, not run without a database).
 
 ## Why there are no transactions

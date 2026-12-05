@@ -77,11 +77,13 @@ defmodule PhoenixKitKnowledgeBase.MixProject do
       # SchemaPrefix, the MarkdownEditor LiveComponent and the migration
       # helpers this module's coordinator calls
       # (`Migrations.Postgres.Helpers.uuid_v7_call/1`).
-      # Floor 3.5.0, ceiling open through every core 3.x. Do not lower the
+      # Floor 3.10.0: `PhoenixKitWeb.CSP`, whose nonces both Leaf renders
+      # take (called directly, no feature detection). Ceiling open through
+      # every core 3.x. Do not lower the
       # floor to move a transitive dep (leaf): cores up to 2.22.20 declare leaf
       # with an open ceiling, so a low floor lets `mix deps.update --all`
       # backtrack core instead of holding leaf back.
-      pk_dep(:phoenix_kit, ">= 3.5.0 and < 4.0.0"),
+      pk_dep(:phoenix_kit, ">= 3.10.0 and < 4.0.0"),
 
       # Markdown -> HTML for note rendering. Core already depends on MDEx and
       # pins the version; this constraint only has to agree with it.

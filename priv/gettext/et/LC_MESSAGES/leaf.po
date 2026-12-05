@@ -272,6 +272,9 @@ msgstr "Aadressi veel pole"
 msgid "No matches"
 msgstr "Vasteid pole"
 
+msgid "Normal text"
+msgstr "Tavaline tekst"
+
 msgid "Numbered List"
 msgstr "Nummerdatud loend"
 

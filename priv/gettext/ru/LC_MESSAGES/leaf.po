@@ -272,6 +272,9 @@ msgstr "Адрес пока не указан"
 msgid "No matches"
 msgstr "Ничего не найдено"
 
+msgid "Normal text"
+msgstr "Обычный текст"
+
 msgid "Numbered List"
 msgstr "Нумерованный список"
 

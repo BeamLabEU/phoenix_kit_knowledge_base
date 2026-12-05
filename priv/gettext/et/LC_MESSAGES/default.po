@@ -12,8 +12,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: lib/phoenix_kit_knowledge_base/web/index_live.ex:316
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1383
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1711
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1382
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1710
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1237
 #, elixir-autogen, elixir-format
 msgid "%{count} note"
@@ -21,69 +21,69 @@ msgid_plural "%{count} notes"
 msgstr[0] "%{count} märge"
 msgstr[1] "%{count} märget"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1429
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1428
 #, elixir-autogen, elixir-format
 msgid "A name cannot contain %{characters}."
 msgstr "Nimi ei tohi sisaldada märke %{characters}."
 
 #: lib/phoenix_kit_knowledge_base/errors.ex:52
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1432
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1431
 #, elixir-autogen, elixir-format
 msgid "A name cannot end with a dot."
 msgstr "Nimi ei tohi lõppeda punktiga."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1431
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1430
 #, elixir-autogen, elixir-format
 msgid "A name cannot start with a dot."
 msgstr "Nimi ei tohi alata punktiga."
 
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1811
 #: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1812
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1813
 #, elixir-autogen, elixir-format
 msgid "Back to the list"
 msgstr "Tagasi loendisse"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1791
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1790
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Tühista"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1788
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1787
 #, elixir-autogen, elixir-format
 msgid "Create folder"
 msgstr "Loo kaust"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1518
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1517
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1674
 #, elixir-autogen, elixir-format
 msgid "Dismiss"
 msgstr "Sulge"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1489
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1488
 #, elixir-autogen, elixir-format
 msgid "Everyone here"
 msgstr "Ühised"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1609
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1655
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1608
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1654
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2384
 #, elixir-autogen, elixir-format
 msgid "Folder"
 msgstr "Kaust"
 
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1780
 #: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1781
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1782
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2099
 #, elixir-autogen, elixir-format
 msgid "Folder name"
 msgstr "Kausta nimi"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1423
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1422
 #, elixir-autogen, elixir-format
 msgid "Give it a name."
 msgstr "Anna sellele nimi."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1898
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1897
 #, elixir-autogen, elixir-format
 msgid "Keep mine"
 msgstr "Jäta minu oma"
@@ -97,13 +97,13 @@ msgstr "Jäta minu oma"
 msgid "Knowledge Base"
 msgstr "Teadmusbaas"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1873
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1872
 #, elixir-autogen, elixir-format
 msgid "Move this note to the vault's trash?"
 msgstr "Kas teisaldada see märge hoidla prügikasti?"
 
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1874
 #: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1875
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1876
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2033
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2055
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2319
@@ -112,44 +112,44 @@ msgstr "Kas teisaldada see märge hoidla prügikasti?"
 msgid "Move to trash"
 msgstr "Teisalda prügikasti"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:776
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:775
 #, elixir-autogen, elixir-format
 msgid "Moved “%{title}” to the vault's trash."
 msgstr "„%{title}“ teisaldati hoidla prügikasti."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1402
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1401
 #, elixir-autogen, elixir-format
 msgid "No note with this title here"
 msgstr "Selle pealkirjaga märget siin pole"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1401
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1400
 #, elixir-autogen, elixir-format
 msgid "No note with this title here yet — click to create it"
 msgstr "Selle pealkirjaga märget siin veel pole — klõpsa, et see luua"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1767
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1766
 #, elixir-autogen, elixir-format
 msgid "No notes here yet."
 msgstr "Siin pole veel märkmeid."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1767
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1766
 #, elixir-autogen, elixir-format
 msgid "No notes here."
 msgstr "Siin pole märkmeid."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2038
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2037
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1584
 #, elixir-autogen, elixir-format
 msgid "Not saved"
 msgstr "Salvestamata"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1663
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1662
 #, elixir-autogen, elixir-format
 msgid "Note"
 msgstr "Märge"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1082
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1090
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1081
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1089
 #, elixir-autogen, elixir-format
 msgid "Note %{number}"
 msgstr "Märge %{number}"
@@ -159,18 +159,18 @@ msgstr "Märge %{number}"
 msgid "Notes"
 msgstr "Märkmed"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1489
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1488
 #, elixir-autogen, elixir-format
 msgid "Only me"
 msgstr "Ainult minu"
 
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1495
 #: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1496
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1497
 #, elixir-autogen, elixir-format
 msgid "Open the whole vault"
 msgstr "Ava kogu hoidla"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1411
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1410
 #, elixir-autogen, elixir-format
 msgid "Open “%{title}”"
 msgstr "Ava „%{title}“"
@@ -180,24 +180,24 @@ msgstr "Ava „%{title}“"
 msgid "Rename"
 msgstr "Nimeta ümber"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2037
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2036
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1583
 #, elixir-autogen, elixir-format
 msgid "Saved"
 msgstr "Salvestatud"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1906
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1905
 #, elixir-autogen, elixir-format
 msgid "Show their version"
 msgstr "Näita nende versiooni"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1904
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1903
 #, elixir-autogen, elixir-format
 msgid "Someone else changed this note."
 msgstr "Keegi teine muutis seda märget."
 
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1420
 #: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1421
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1422
 #, elixir-autogen, elixir-format
 msgid "Something with that name is already here."
 msgstr "Selle nimega üksus on siin juba olemas."
@@ -208,74 +208,74 @@ msgstr "Selle nimega üksus on siin juba olemas."
 msgid "Tags"
 msgstr "Sildid"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1890
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1889
 #, elixir-autogen, elixir-format
 msgid "Take theirs"
 msgstr "Võta nende oma"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1434
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1433
 #, elixir-autogen, elixir-format
 msgid "That name is reserved by the operating system."
 msgstr "Operatsioonisüsteem on selle nime reserveerinud."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1433
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1432
 #, elixir-autogen, elixir-format
 msgid "That name is too long."
 msgstr "See nimi on liiga pikk."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:462
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:982
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1134
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1299
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:461
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:981
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1133
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1298
 #, elixir-autogen, elixir-format
 msgid "That note was moved or deleted."
 msgstr "See märge teisaldati või kustutati."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1436
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1435
 #, elixir-autogen, elixir-format
 msgid "These notes could not be set up."
 msgstr "Neid märkmeid ei õnnestunud seadistada."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1426
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1886
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1425
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1885
 #, elixir-autogen, elixir-format
 msgid "This note was changed somewhere else, so this edit was not saved."
 msgstr "Seda märget muudeti mujal, seega seda muudatust ei salvestatud."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1448
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1447
 #, elixir-autogen, elixir-format
 msgid "This notes panel's path is not usable: %{reason}"
 msgstr "Selle märkmepaneeli tee ei sobi: %{reason}"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1475
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1474
 #, elixir-autogen, elixir-format
 msgid "Whose notes"
 msgstr "Kelle märkmed"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1930
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1948
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1929
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1947
 #, elixir-autogen, elixir-format
 msgid "Write here. Link with [[Note title]], tag with #tag."
 msgstr "Kirjuta siia. Lingi kujul [[Märkme pealkiri]], sildista kujul #silt."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:829
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1187
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:828
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1186
 #, elixir-autogen, elixir-format
 msgid "You cannot change these notes."
 msgstr "Sa ei saa neid märkmeid muuta."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1106
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1420
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1105
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1419
 #, elixir-autogen, elixir-format
 msgid "You cannot do that here."
 msgstr "Siin ei saa seda teha."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1525
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1524
 #, elixir-autogen, elixir-format
 msgid "You do not have access to these notes."
 msgstr "Sul pole nendele märkmetele ligipääsu."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1363
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1362
 #, elixir-autogen, elixir-format
 msgid "top level"
 msgstr "ülemine tase"
@@ -651,12 +651,12 @@ msgid "My vaults"
 msgstr "Minu hoidlad"
 
 #: lib/phoenix_kit_knowledge_base/web/index_live.ex:224
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1676
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1675
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr "Nimi"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1652
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1651
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2098
 #, elixir-autogen, elixir-format
 msgid "New folder"
@@ -734,7 +734,7 @@ msgstr "Märkme toimingud"
 msgid "Note moved to the trash."
 msgstr "Märge teisaldati prügikasti."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1833
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1832
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2255
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2295
 #, elixir-autogen, elixir-format
@@ -1110,7 +1110,7 @@ msgstr "URL-i lühinimi"
 
 #: lib/phoenix_kit_knowledge_base/vaults.ex:367
 #: lib/phoenix_kit_knowledge_base/vaults.ex:376
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1989
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1988
 #, elixir-autogen, elixir-format
 msgid "Unknown user"
 msgstr "Tundmatu kasutaja"
@@ -1251,47 +1251,47 @@ msgstr "„%{title}“ pole veel olemas"
 msgid "Too many notes already have that name."
 msgstr "Liiga paljudel märkmetel on juba see nimi."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1934
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1933
 #, elixir-autogen, elixir-format
 msgid "Markdown. Saved as you type."
 msgstr "Markdown. Salvestub kirjutamise ajal."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1851
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1850
 #, elixir-autogen, elixir-format
 msgid "Click to rename"
 msgstr "Klõpsa, et ümber nimetada"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1677
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1676
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr "Loodud"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1678
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1677
 #, elixir-autogen, elixir-format
 msgid "Modified"
 msgstr "Muudetud"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1714
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1751
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1713
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1750
 #, elixir-autogen, elixir-format
 msgid "Modified %{date}"
 msgstr "Muudetud %{date}"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1852
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1851
 #, elixir-autogen, elixir-format
 msgid "Rename “%{title}”"
 msgstr "Nimeta ümber „%{title}“"
 
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1633
 #: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1634
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1635
 #, elixir-autogen, elixir-format
 msgid "Back"
 msgstr "Tagasi"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:504
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:561
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:914
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1079
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:503
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:560
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:913
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1078
 #, elixir-autogen, elixir-format
 msgid "That folder was moved or deleted."
 msgstr "See kaust teisaldati või kustutati."

@@ -44,8 +44,7 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
   Under a nonce Content-Security-Policy the editor takes the nonces of the
   host's LiveView process. A page outside core's live sessions gives its own
   `session: {PhoenixKitWeb.CSP, :live_session, []}` and
-  `on_mount: [PhoenixKitWeb.CSP]` (core 3.10 and later), or the nonces are
-  `nil` once connected (`PhoenixKitKnowledgeBase.Web.CSP`).
+  `on_mount: [PhoenixKitWeb.CSP]`, or the nonces are `nil` once connected.
 
   Every event checks access again (`Places.authorize/3`) and checks that what
   it names lies inside the panel's folder (`Places.within?/2`): the page is not
@@ -1952,8 +1951,8 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
         notify={{__MODULE__, @id}}
         gettext_backend={PhoenixKitKnowledgeBase.Gettext}
         autofocus={@just_created?}
-        script_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:script) || ""}
-        style_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:style)}
+        script_nonce={PhoenixKitWeb.CSP.nonce(:script) || ""}
+        style_nonce={PhoenixKitWeb.CSP.nonce(:style)}
       />
     </article>
     """

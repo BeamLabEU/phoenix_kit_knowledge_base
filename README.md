@@ -42,23 +42,24 @@ Nothing else is asked of the host. The editor is [Leaf](https://hex.pm/packages/
 + sanitizer. This module ships **no JavaScript**: no compiler entry, no script
 tag, no `app.js` import.
 
-> **How Leaf's JS arrives.** Core's vendored `phoenix_kit.js` registers a
-> placeholder `Leaf` hook that lazy-loads `leaf.js` from jsDelivr on first
-> mount, pinned to the version core depends on, then copies the real hook onto
-> itself. That is core's mechanism, not this module's, and it has two
-> consequences worth knowing: the browser needs to reach `cdn.jsdelivr.net`, and
-> a strict `script-src` CSP has to allow it. If neither is acceptable, vendor
-> `deps/leaf/priv/static/assets/leaf.js` yourself and load it before `app.js` —
-> the loader short-circuits when `window.LeafHooks.Leaf` already exists.
+> **How Leaf's JS arrives.** Through core, not this module: core copies the
+> installed Leaf's `leaf.js` into the host's `priv/static/assets/vendor/lib/`
+> (its compiler does it, and so do `mix phoenix_kit.install` and
+> `mix phoenix_kit.update`), and `phoenix_kit.js` loads it from the host's own
+> origin the first time an editor mounts. A `script-src 'self'` policy is
+> enough, and the browser makes no third-party request. A CDN is tried only if
+> the host opts in with `config :phoenix_kit, library_cdn_fallback: true`.
+> After updating `leaf`, recompile or run `mix phoenix_kit.update`, so the
+> served file matches the package.
 
 Under a nonce-based Content-Security-Policy the editor is given the page's
-nonces (`phoenix_kit` 3.10 and later, `config :phoenix_kit,
-csp_nonce_assign_key: …`). In the browser pipeline, run the plug that assigns
+nonces (`config :phoenix_kit, csp_nonce_assign_key: …`, see core's
+`guides/content-security-policy.md`). In the browser pipeline, run the plug that assigns
 the request nonces before `PhoenixKitWeb.Plugs.Integration` so the first
-HTTP render can use them. A separate style nonce needs Leaf 0.13.5 or later,
-both the Hex package and the `leaf.js` the page serves: with a style nonce Leaf
-hands its inline styles to the hook, so an older `leaf.js` leaves the editor
-without its height. An older Leaf package has one nonce, the script one, for
+HTTP render can use them. A style nonce needs Leaf 0.13.5 or later, both the
+Hex package and the `leaf.js` the page serves (core 3.10 still admits an
+older Leaf, so check the lock): with a style nonce Leaf hands its inline styles to the hook, so an older
+`leaf.js` leaves the editor without its height. An older Leaf package has one nonce, the script one, for
 both of its inline tags.
 
 ## The storage model
@@ -243,7 +244,7 @@ one `CRM` vault with a folder per client.
   open it there (the `knowledge_base` permission and a role on the vault).
 - **The editor.** With Leaf 0.11 or later (its `notify` option) the panel
   edits with Leaf: formatting, `[[`/`#` autocomplete. With an older Leaf —
-  which Leaf you get is capped by `phoenix_kit`'s own requirement, and 3.5.0
+  which Leaf you get is capped by `phoenix_kit`'s own requirement, and 3.10
   still admits Leaf back to 0.6 — it edits with a plain markdown textarea
   instead: the same autosave, the same guard against overwriting a change made
   elsewhere (and the same "Take theirs / Keep mine" choice), read-only without
@@ -256,7 +257,7 @@ one `CRM` vault with a folder per client.
 - **Under a nonce Content-Security-Policy**, a page outside PhoenixKit's own
   live sessions hands the nonces to the panel's editor with
   `session: {PhoenixKitWeb.CSP, :live_session, []}` on its `live_session` and
-  `on_mount: [PhoenixKitWeb.CSP]` (`phoenix_kit` 3.10 and later).
+  `on_mount: [PhoenixKitWeb.CSP]`.
 
 The panel polls (`poll`, default 5 s) because a component cannot subscribe to
 anything, and shows every message inline. See `PhoenixKitKnowledgeBase.Web.NotesPanel`.

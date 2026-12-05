@@ -2,7 +2,7 @@ defmodule PhoenixKitKnowledgeBase.CSPInlineTagsTest do
   @moduledoc """
   The pages of this module work under a host Content-Security-Policy that allows inline code
   by nonce only (`script-src 'self' 'nonce-…'`): an inline `<style>` / `<script>` carries the
-  page's nonce (`PhoenixKitKnowledgeBase.Web.CSP.nonce/1`), the Leaf editor, which renders
+  page's nonce (`PhoenixKitWeb.CSP.nonce/1`), the Leaf editor, which renders
   its own, is given both nonces, and there is no inline event handler at all (no nonce can
   cover an attribute; a `phx-` binding does that work).
 
@@ -12,8 +12,6 @@ defmodule PhoenixKitKnowledgeBase.CSPInlineTagsTest do
   Modelled on core's `test/phoenix_kit_web/csp_inline_tags_test.exs`.
   """
   use ExUnit.Case, async: true
-
-  alias PhoenixKitKnowledgeBase.Web.CSP
 
   @doc_heredoc ~r/@(?:moduledoc|doc|typedoc|shortdoc)\s+(?:~[sS])?"""\n.*?\n\s*"""/s
 
@@ -38,13 +36,13 @@ defmodule PhoenixKitKnowledgeBase.CSPInlineTagsTest do
           do: "#{path}:#{number}"
 
     assert offenders == [],
-           "inline tags without a nonce (feature-detect `PhoenixKitWeb.CSP.nonce/1`, " <>
+           "inline tags without a nonce (`PhoenixKitWeb.CSP.nonce/1`, " <>
              "see AGENTS.md, \"Content-Security-Policy\"):\n" <> Enum.join(offenders, "\n")
   end
 
   defp covered_tag?(opening, kind) do
     (kind == "script" and opening =~ ~r/\s(?:src\s*=|:type=\{Phoenix\.LiveView\.ColocatedHook\})/) or
-      opening =~ ~r/\snonce=\{(?:PhoenixKitKnowledgeBase\.Web\.)?CSP\.nonce\(:#{kind}\)\}/
+      opening =~ ~r/\snonce=\{(?:PhoenixKitWeb\.)?CSP\.nonce\(:#{kind}\)\}/
   end
 
   test "an inline tag needs its own kind of nonce on the nonce attribute" do
@@ -97,8 +95,8 @@ defmodule PhoenixKitKnowledgeBase.CSPInlineTagsTest do
   # A render with an inner block ends at its own `>`, whatever the elements inside carry.
   test "only the render's own attributes count" do
     nonces =
-      "script_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:script)} " <>
-        "style_nonce={PhoenixKitKnowledgeBase.Web.CSP.nonce(:style)}"
+      "script_nonce={PhoenixKitWeb.CSP.nonce(:script)} " <>
+        "style_nonce={PhoenixKitWeb.CSP.nonce(:style)}"
 
     block = "<.live_component module={Leaf}>\n  <x #{nonces} />\n</.live_component>"
 
@@ -115,7 +113,7 @@ defmodule PhoenixKitKnowledgeBase.CSPInlineTagsTest do
       for path <- Path.wildcard("lib/**/*.ex"),
           lines = path |> File.read!() |> code_lines(),
           {line, number} <- lines,
-          line =~ "nonce={PhoenixKitKnowledgeBase.Web.CSP",
+          line =~ "nonce={PhoenixKitWeb.CSP",
           not in_heex?(lines, number),
           do: "#{path}:#{number}"
 
@@ -134,26 +132,10 @@ defmodule PhoenixKitKnowledgeBase.CSPInlineTagsTest do
     end
   end
 
-  # Only the helper names core's module: it is newer than the core floor, and a direct call
-  # anywhere else would not compile against the floor.
-  test "PhoenixKitWeb.CSP is called through the feature-detecting helper only" do
-    offenders =
-      for path <- Path.wildcard("lib/**/*.{ex,heex}"),
-          path != "lib/phoenix_kit_knowledge_base/web/csp.ex",
-          {line, number} <- path |> File.read!() |> code_lines(),
-          not (line =~ ~r/^\s*#/),
-          line =~ ~r/PhoenixKitWeb\.CSP\.[a-z_]+\(/ or
-            line =~ ~r/on_mount\(?\s*PhoenixKitWeb\.CSP\b/,
-          do: "#{path}:#{number}"
-
-    assert offenders == [], Enum.join(offenders, "\n")
-  end
-
-  # The core floor has no `PhoenixKitWeb.CSP`: no nonce, no crash. A core that has it
-  # answers the nonce of the current page, and none outside one.
-  test "Web.CSP.nonce/1 answers nil when no page nonce is set, on either core" do
-    assert CSP.nonce(:style) == nil
-    assert CSP.nonce(:script) == nil
+  # Outside a page (no request, no live session) there is no nonce, and Leaf gets `""` / `nil`.
+  test "PhoenixKitWeb.CSP.nonce/1 answers nil when no page nonce is set" do
+    assert PhoenixKitWeb.CSP.nonce(:style) == nil
+    assert PhoenixKitWeb.CSP.nonce(:script) == nil
   end
 
   # `onclick="…"`, `onclick='…'`, `onclick={…}`, and the same with spaces around `=` for the
