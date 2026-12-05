@@ -5,6 +5,47 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-05
+
+The note editor works under a host's nonce-based Content-Security-Policy.
+To support this, the `phoenix_kit` floor rises to 3.10.0.
+
+### Upgrading
+
+- **Requires `phoenix_kit` 3.10.0 or later** (`>= 3.10.0 and < 4.0.0`). A host
+  on an older core stays on 0.2. After `mix deps.update phoenix_kit`, run
+  `mix phoenix_kit.update` as core asks.
+
+### Added
+
+- **The Leaf editor carries the page's CSP nonces**, both on the vault page and
+  in the notes panel. Its inline `<script>` and `<style>` get the script and
+  style nonces from core's `PhoenixKitWeb.CSP`
+  (`config :phoenix_kit, csp_nonce_assign_key: …`). This works on the first
+  HTTP render and after the socket connects. A host page outside PhoenixKit's
+  live sessions passes `session: {PhoenixKitWeb.CSP, :live_session, []}` and
+  `on_mount: [PhoenixKitWeb.CSP]` so the panel's editor gets them too. A
+  separate style nonce needs Leaf 0.13.5 or later. Without a configured policy
+  nothing changes.
+
+### Changed
+
+- **`phoenix_kit` floor is 3.10.0.** The Leaf floor stays at 0.6.1: core 3.10
+  still admits older Leaf releases, and the panel still falls back to a
+  textarea below Leaf 0.11.
+- Dependencies updated: phoenix_kit 3.10.0, leaf 0.13.10, mdex 0.15.1,
+  ecto 3.15.0, ecto_sql 3.15.0, postgrex 0.23.0, phoenix_live_view 1.2.15,
+  db_connection 2.10.3 (security advisory EEF-CVE-2026-133555), and others.
+
+### Fixed
+
+- **"Normal text" in Leaf's headings menu (new in Leaf 0.13.9) is translated**
+  into Russian and Estonian, like the rest of the editor.
+- **The docs no longer say `leaf.js` comes from jsDelivr.** Core serves the
+  installed Leaf's `leaf.js` from the host's own origin, so `script-src 'self'`
+  is enough. A CDN is used only with
+  `config :phoenix_kit, library_cdn_fallback: true`.
+
 ## [0.2.0] - 2026-11-15
 
 The notes panel grows a folder tree with drag and drop, and edits with Leaf
@@ -347,5 +388,6 @@ foundations, follows under its date.
   filename sanitisation, link-resolution tie-breaking, changeset invariants,
   behaviour compliance, route ordering and migration version bookkeeping.
 
+[0.3.0]: https://github.com/BeamLabEU/phoenix_kit_knowledge_base/releases/tag/v0.3.0
 [0.2.0]: https://github.com/BeamLabEU/phoenix_kit_knowledge_base/releases/tag/v0.2.0
 [0.1.0]: https://github.com/BeamLabEU/phoenix_kit_knowledge_base/releases/tag/v0.1.0
