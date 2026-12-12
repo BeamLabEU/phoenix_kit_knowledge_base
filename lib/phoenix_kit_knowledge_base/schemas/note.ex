@@ -75,13 +75,15 @@ defmodule PhoenixKitKnowledgeBase.Schemas.Note do
     |> cast(attrs, [
       :vault_uuid,
       :relative_path,
-      :content,
       :content_hash,
       :file_mtime,
       :file_size,
       :created_by,
       :updated_by
     ])
+    # Ecto normally treats whitespace as empty. Even a single newline is
+    # part of the file whose hash and size we store.
+    |> cast(attrs, [:content], empty_values: [])
     |> validate_required([:vault_uuid, :relative_path])
     # Bytes, not characters: the unique `(vault_uuid, relative_path)` index has
     # a ceiling of about 2.7 KB per entry, and 1,000 CJK characters are 3,000

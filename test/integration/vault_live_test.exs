@@ -126,7 +126,111 @@ defmodule PhoenixKitKnowledgeBase.Integration.VaultLiveTest do
     end
   end
 
+  describe "Leaf messages" do
+    test "only a successful save advances the editor's saved text", %{
+      conn: conn,
+      vault: vault,
+      note: note
+    } do
+      {:ok, lv, _} = live(conn, Paths.note(vault.slug, note.uuid))
+      id = VaultLive.editor_id(note)
+      type(lv, note, "second draft")
+
+      assert_push_event(lv, "leaf-command:" <> ^id, %{
+        action: "mark_saved",
+        content: "second draft"
+      })
+
+      {:ok, _} = Storage.write_note(vault.directory, note.relative_path, "outside edit")
+      type(lv, note, "third draft")
+      assert file(vault, note.relative_path) == "outside edit"
+      refute_push_event(lv, "leaf-command:" <> id, %{action: "mark_saved"})
+    end
+
+    test "a late link click cannot navigate away from the new editor", %{
+      conn: conn,
+      vault: vault,
+      note: note,
+      me: me
+    } do
+      {:ok, other} = Notes.create_note(vault, %{title: "Other"}, me.uuid)
+      {:ok, lv, _} = live(conn, Paths.note(vault.slug, note.uuid))
+      render_patch(lv, Paths.note(vault.slug, other.uuid))
+      send(lv.pid, {:leaf_link_clicked, %{editor_id: VaultLive.editor_id(note), target: "Ideas"}})
+      assert render(lv) =~ VaultLive.editor_id(other)
+
+      send(
+        lv.pid,
+        {:leaf_link_clicked, %{editor_id: VaultLive.editor_id(other), target: "Ideas"}}
+      )
+
+      assert_patch(lv, Paths.note(vault.slug, note.uuid))
+    end
+  end
+
   describe "someone else saving the note on screen" do
+    test "reload reads an external edit even before a rescan", %{
+      conn: conn,
+      vault: vault,
+      note: note
+    } do
+      {:ok, lv, _} = live(conn, Paths.note(vault.slug, note.uuid))
+      id = VaultLive.editor_id(note)
+      {:ok, _} = Storage.write_note(vault.directory, note.relative_path, "external #draft")
+      assert type(lv, note, "mine") =~ "This note changed since you opened it"
+      html = render_click(lv, "reload_note")
+
+      assert_push_event(lv, "leaf-command:" <> ^id, %{
+        action: "set_content",
+        content: "external #draft"
+      })
+
+      refute html =~ "This note changed on disk"
+      assert Notes.get_note(vault.uuid, note.uuid).tags == ["draft"]
+      type(lv, note, "merged")
+      assert file(vault, note.relative_path) == "merged"
+    end
+
+    test "rescan keeps an unsaved draft until the writer chooses", %{
+      conn: conn,
+      vault: vault,
+      note: note
+    } do
+      {:ok, lv, _} = live(conn, Paths.note(vault.slug, note.uuid))
+      {:ok, _} = Storage.write_note(vault.directory, note.relative_path, "external")
+      assert type(lv, note, "mine") =~ "This note changed since you opened it"
+      assert render_click(lv, "rescan") =~ "This note changed since you opened it"
+      assert file(vault, note.relative_path) == "external"
+      refute render_click(lv, "overwrite_note") =~ "Someone else just saved this note"
+      assert file(vault, note.relative_path) == "mine"
+    end
+
+    test "rescan closes a note that has disappeared from disk", %{
+      conn: conn,
+      vault: vault,
+      note: note
+    } do
+      {:ok, lv, _} = live(conn, Paths.note(vault.slug, note.uuid))
+      File.rm!(Path.join(Storage.vault_path(vault.directory), note.relative_path))
+      render_click(lv, "rescan")
+      assert_patch(lv, Paths.vault(vault.slug))
+      refute render(lv) =~ VaultLive.editor_id(note)
+    end
+
+    test "a failed reload leaves the conflict and draft available", %{
+      conn: conn,
+      vault: vault,
+      note: note
+    } do
+      {:ok, lv, _} = live(conn, Paths.note(vault.slug, note.uuid))
+      File.rm!(Path.join(Storage.vault_path(vault.directory), note.relative_path))
+      type(lv, note, "recover me")
+      assert render_click(lv, "reload_note") =~ "That file no longer exists on disk."
+      assert has_element?(lv, "[phx-click=overwrite_note]")
+      render_click(lv, "overwrite_note")
+      assert file(vault, note.relative_path) == "recover me"
+    end
+
     test "explicit reload takes the peer's content and lets editing resume", %{
       conn: conn,
       vault: vault,

@@ -33,50 +33,29 @@ defmodule PhoenixKitKnowledgeBase.Collab.Store do
   file is somebody's, and this session's copy is not more entitled to exist.
   Resolving it needs a person.
 
-  The note row is re-read on every flush rather than held, because the previous
-  flush changed it: `Notes.update_content/4` compares the file's hash against
-  the row's, so a stale row would report a conflict against this session's own
-  last write.
+  Every flush looks up the current path so the room follows renames. The
+  room keeps the hash of the bytes it loaded or last saved. A rescan or a
+  peer's save can advance the indexed hash without updating the room.
   """
   @behaviour Leaf.Collab.Store
 
   require Logger
 
-  alias PhoenixKitKnowledgeBase.{Errors, Events, Notes, Storage}
+  alias PhoenixKitKnowledgeBase.{Errors, Events, Notes}
 
   @impl true
   def load(note_uuid) do
     with {:ok, note, vault} <- Notes.fetch_with_vault(note_uuid),
-         {:ok, stat} <- Storage.stat_note(vault.directory, note.relative_path) do
-      # Read from disk, not from the indexed copy. The file is the source of
-      # truth, and a note changed outside the app since it was last indexed
-      # should open as what it actually says.
-      #
-      # And when it *has* changed, the row is re-indexed here rather than left
-      # behind. `flush/2`'s guard compares the file against the row, so a room
-      # holding the newer bytes while the row still describes the older ones
-      # would conflict on its very first flush — in exactly the case this
-      # disk-first read exists to serve, which would make the feature useless
-      # for a vault people also edit in vim.
-      reindex_if_drifted(vault, note, stat)
-
-      {:ok, %{document: stat.content, revision: 0}}
+         {:ok, loaded} <- Notes.reload_from_disk(vault, note) do
+      Process.put({__MODULE__, note_uuid}, loaded.content_hash)
+      {:ok, %{document: loaded.content, revision: 0}}
     else
       _ ->
         # No note, or no file. `:error` means "start from nothing", and the room
         # falls back to the `initial_content` it was given.
+        Process.delete({__MODULE__, note_uuid})
         :error
     end
-  end
-
-  defp reindex_if_drifted(vault, note, stat) do
-    if stat.hash != note.content_hash do
-      # Broadcast: other sessions are looking at a stale sidebar entry for a
-      # note that changed on disk, and this is the moment we found out.
-      Notes.index_entry(vault, note.relative_path, stat)
-    end
-
-    :ok
   end
 
   @impl true
@@ -85,8 +64,14 @@ defmodule PhoenixKitKnowledgeBase.Collab.Store do
   @impl true
   def flush(note_uuid, %{document: document}) do
     case Notes.fetch_with_vault(note_uuid) do
-      {:ok, note, vault} -> write(vault, note, document)
-      :error -> {:error, :note_gone}
+      {:ok, note, vault} ->
+        # Leaf runs load and flush in the same room process, as in its file
+        # store. No successful load means no file is safe to overwrite.
+        hash = Process.get({__MODULE__, note_uuid})
+        write(vault, %{note | content_hash: hash}, document)
+
+      :error ->
+        {:error, :note_gone}
     end
   end
 
@@ -102,7 +87,8 @@ defmodule PhoenixKitKnowledgeBase.Collab.Store do
     # A vault-level change still refreshes sidebars and counts, which is what
     # sessions not in this room actually need.
     case Notes.update_content(vault, note, document, broadcast: false) do
-      {:ok, _note} ->
+      {:ok, saved} ->
+        Process.put({__MODULE__, note.uuid}, saved.content_hash)
         Events.vault_changed(vault.uuid, :note)
         :ok
 

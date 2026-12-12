@@ -733,6 +733,22 @@ defmodule PhoenixKitKnowledgeBase.Notes do
   end
 
   @doc """
+  Read a note explicitly from disk and refresh its index if the bytes changed.
+
+  Pass the current row after checking its location and access. An external
+  edit can trigger a save conflict before any rescan has seen the new text.
+  """
+  @spec reload_from_disk(Vault.t(), Note.t()) :: {:ok, Note.t()} | {:error, term()}
+  def reload_from_disk(%Vault{uuid: uuid} = vault, %Note{vault_uuid: uuid} = note) do
+    with {:ok, stat} <- Storage.stat_note(vault.directory, note.relative_path),
+         :ok <- check_text(stat.content) do
+      if stat.hash == note.content_hash and stat.content == note.content,
+        do: {:ok, note},
+        else: index_entry(vault, note.relative_path, stat, existing: note)
+    end
+  end
+
+  @doc """
   Save new content for a note.
 
   Guarded against clobbering an external edit — see the moduledoc. Pass

@@ -95,6 +95,15 @@ defmodule PhoenixKitKnowledgeBase.SchemasTest do
       assert Changeset.get_field(changeset, :folder_path) == ""
     end
 
+    test "whitespace-only Markdown retains the exact bytes that were hashed" do
+      content = "  \n\t\n"
+
+      changeset =
+        Note.changeset(%Note{vault_uuid: @vault, relative_path: "T.md"}, %{content: content})
+
+      assert Changeset.get_field(changeset, :content) == content
+    end
+
     test "front matter and tags are parsed out of the content" do
       content = "---\ntags: [alpha]\nstatus: draft\n---\n\nBody with #beta\n"
 

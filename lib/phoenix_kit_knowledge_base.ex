@@ -151,8 +151,9 @@ defmodule PhoenixKitKnowledgeBase do
 
   # ── Optional callbacks ─────────────────────────────────────────────────
 
+  @version Mix.Project.config()[:version]
   @impl PhoenixKit.Module
-  def version, do: "0.1.0"
+  def version, do: @version
 
   @impl PhoenixKit.Module
   @doc """

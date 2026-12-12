@@ -124,14 +124,19 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
   # The editor's messages are events like any other, and are asked about like
   # them: one arriving after access was withdrawn opens, offers and resolves
   # nothing. (`:leaf_changed` goes on to ask for `:edit` itself.)
+  # A panel can switch records while Leaf has messages queued. In particular,
+  # a link click from the previous editor must never create a note here.
   @impl true
-  def update(%{leaf: message}, socket) do
-    %{place: place, user: user} = socket.assigns
+  def update(%{leaf: {_, %{editor_id: id}} = message}, socket) do
+    %{place: place, user: user, note: note} = socket.assigns
 
-    if place && Places.authorize(:view, user, place),
-      do: {:ok, handle_leaf(message, socket)},
-      else: {:ok, socket}
+    if note && id == editor_id(socket.assigns.id, note) && place &&
+         Places.authorize(:view, user, place),
+       do: {:ok, handle_leaf(message, socket)},
+       else: {:ok, socket}
   end
+
+  def update(%{leaf: _}, socket), do: {:ok, socket}
 
   # One chain of timers per panel: a host re-render finds `timer_ref` set and
   # does not start a second one. A tick carries the ref it was armed with, and
@@ -784,15 +789,22 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
   # usual reason a save fails with `:missing_file` is that the note was moved,
   # and where it went may be outside this panel's folder.
   def handle_event("reload_note", _params, socket) do
-    with_open_note(socket, :view, fn socket, _vault, fresh ->
-      refresh_editor(socket, fresh)
+    with_open_note(socket, :view, fn socket, vault, fresh ->
+      case Notes.reload_from_disk(vault, fresh) do
+        {:ok, loaded} ->
+          refresh_editor(socket, loaded)
 
-      socket
-      |> assign(:note, fresh)
-      |> assign(:content, fresh.content || "")
-      |> assign(:conflict, false)
-      |> assign(:remote_change, false)
-      |> assign(:save_status, :saved)
+          socket
+          |> assign(:note, loaded)
+          |> assign(:content, loaded.content)
+          |> assign(:conflict, false)
+          |> assign(:remote_change, false)
+          |> assign(:save_status, :saved)
+          |> assign(:notice, nil)
+
+        {:error, reason} ->
+          notice(socket, :error, error_message(reason))
+      end
     end)
   end
 
@@ -1225,14 +1237,12 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
   # No `href`: following a link happens here, never by URL, and an admin URL is
   # not something to hand a person who may not have the admin pages.
   defp handle_leaf({:leaf_resolve_links, %{editor_id: id, targets: targets, seq: seq}}, socket) do
-    if socket.assigns.note && id == editor_id(socket.assigns.id, socket.assigns.note) do
-      send_update(Leaf,
-        id: id,
-        action: :link_targets,
-        seq: seq,
-        targets: link_targets(socket, targets)
-      )
-    end
+    send_update(Leaf,
+      id: id,
+      action: :link_targets,
+      seq: seq,
+      targets: link_targets(socket, targets)
+    )
 
     socket
   end
@@ -1240,7 +1250,7 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
   # A followed link opens the note here, or creates it here — the
   # target is resolved again rather than trusting anything the page sent.
   defp handle_leaf({:leaf_link_clicked, %{target: target}}, socket) do
-    from_folder = (socket.assigns.note && socket.assigns.note.folder_path) || ""
+    from_folder = socket.assigns.note.folder_path || ""
 
     case Links.resolve(fenced_resolver(socket), Markdown.normalize_title(target), from_folder) do
       %{uuid: uuid} ->
@@ -1305,6 +1315,14 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
   defp write_note(socket, vault, note, content, opts) do
     case Notes.update_content(vault, note, content, opts) do
       {:ok, saved} ->
+        if leaf_notify?() do
+          send_update(Leaf,
+            id: editor_id(socket.assigns.id, saved),
+            action: :mark_saved,
+            content: saved.content
+          )
+        end
+
         socket
         |> assign(:note, saved)
         |> assign(:save_status, :saved)
@@ -1387,7 +1405,7 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
 
   defp link_targets(socket, targets) do
     resolver = fenced_resolver(socket)
-    from_folder = (socket.assigns.note && socket.assigns.note.folder_path) || ""
+    from_folder = socket.assigns.note.folder_path || ""
 
     Map.new(targets, fn target ->
       case Links.resolve(resolver, Markdown.normalize_title(target), from_folder) do

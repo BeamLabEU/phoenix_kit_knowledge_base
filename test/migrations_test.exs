@@ -13,11 +13,8 @@ defmodule PhoenixKitKnowledgeBase.MigrationsTest do
     assert Migrations.current_version() >= 1
   end
 
-  test "the module version and the migration version are both declared" do
-    # They move independently — a release can ship without a schema change —
-    # so this only asserts both exist rather than that they match.
-    assert is_binary(PhoenixKitKnowledgeBase.version())
-    assert Migrations.current_version() >= 1
+  test "PhoenixKit sees the package version independently of the schema version" do
+    assert PhoenixKitKnowledgeBase.version() == Mix.Project.config()[:version]
   end
 
   describe "parse_version_comment/1" do

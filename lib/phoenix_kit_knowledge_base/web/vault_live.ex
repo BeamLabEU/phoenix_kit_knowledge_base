@@ -304,6 +304,7 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
     socket
     |> assign(:note, note)
     |> assign(:content, note.content || "")
+    |> assign(:note_error, nil)
     |> assign(:save_status, :saved)
     |> assign(:conflict, false)
     |> assign(:remote_change, false)
@@ -735,11 +736,7 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
   end
 
   def handle_event("reload_note", _params, socket) do
-    {:noreply,
-     socket
-     |> assign(:conflict, false)
-     |> assign(:remote_change, false)
-     |> reload_open_note()}
+    {:noreply, reload_open_note(socket)}
   end
 
   # Re-read the listing rather than trusting the path that came back from the
@@ -818,10 +815,9 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
 
   # ── Editor messages ──────────────────────────────────────────────────────
 
-  # A live-editing session can no longer save: the file moved underneath it. This
-  # is the only warning that exists — Leaf's room records the conflict, stops
-  # writing and tells nobody — so it is shown to everyone in the vault,
-  # including whoever caused it, and deliberately does not check `own?`.
+  # This page subscribes to the vault topic. Leaf announces conflicts on
+  # the room topic, so we still need the store's warning. Even the writer
+  # needs to see it, so there is no `own?` check here.
   def handle_info({:kb_note_conflict, %{note_uuid: note_uuid}}, socket) do
     if socket.assigns.note && socket.assigns.note.uuid == note_uuid do
       {:noreply, assign(socket, :conflict, true)}
@@ -849,25 +845,20 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
   # discard a reply a later keystroke superseded, and never block — a host that
   # does not answer just gets a popup that closes itself.
   def handle_info(
-        {:leaf_suggest, %{editor_id: id, trigger: "[[", query: query, seq: seq}},
-        socket
-      ) do
-    reply_suggestions(id, "[[", query, seq, note_suggestions(socket, query))
-    {:noreply, socket}
-  end
-
-  def handle_info({:leaf_suggest, %{editor_id: id, trigger: "#", query: query, seq: seq}}, socket) do
-    reply_suggestions(id, "#", query, seq, tag_suggestions(socket, query))
-    {:noreply, socket}
-  end
-
-  # An unconfigured trigger still deserves an answer, or the popup sits
-  # spinning until it times out.
-  def handle_info(
         {:leaf_suggest, %{editor_id: id, trigger: trigger, query: query, seq: seq}},
         socket
       ) do
-    reply_suggestions(id, trigger, query, seq, [])
+    if socket.assigns.note && id == editor_id(socket.assigns.note) do
+      results =
+        case trigger do
+          "[[" -> note_suggestions(socket, query)
+          "#" -> tag_suggestions(socket, query)
+          _ -> []
+        end
+
+      reply_suggestions(id, trigger, query, seq, results)
+    end
+
     {:noreply, socket}
   end
 
@@ -908,17 +899,20 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
   # that value was rendered into a page which may be stale, and the same rule
   # applies here as in `find_trash_entry/2` — a page must not be able to name
   # the destination.
-  def handle_info({:leaf_link_clicked, %{target: target}}, socket) do
-    vault = socket.assigns.vault
-    from_folder = (socket.assigns.note && socket.assigns.note.folder_path) || ""
+  def handle_info({:leaf_link_clicked, %{editor_id: id, target: target}}, socket) do
+    %{vault: vault, note: note} = socket.assigns
 
-    path =
-      case Links.resolve(Links.resolver(vault.uuid), link_key(target), from_folder) do
-        nil -> Paths.new_note(vault.slug, target)
-        note -> Paths.note(vault.slug, note.uuid)
-      end
+    if note && id == editor_id(note) do
+      path =
+        case Links.resolve(Links.resolver(vault.uuid), link_key(target), note.folder_path || "") do
+          nil -> Paths.new_note(vault.slug, target)
+          resolved -> Paths.note(vault.slug, resolved.uuid)
+        end
 
-    {:noreply, push_patch(socket, to: path)}
+      {:noreply, push_patch(socket, to: path)}
+    else
+      {:noreply, socket}
+    end
   end
 
   # A floor under every message that reaches this process. Leaf adds messages
@@ -950,14 +944,14 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
   # a move and an edit in the same breath used to leave `@note` pointing at
   # the old path, and the next "Keep mine" wrote that path back into existence.
   # The hash is taken only while it is still the buffer's. A different hash is
-  # announced (`apply_remote_note_change/1`); a vanished row is left to the
-  # deletion message, or to the next save.
+  # announced (`apply_remote_note_change/1`). A rescan that removed the row
+  # sends no separate deletion message.
   defp follow_open_note(%{assigns: %{note: nil}} = socket), do: socket
 
   defp follow_open_note(%{assigns: %{note: note}} = socket) do
     case Notes.get_note(socket.assigns.vault.uuid, note.uuid) do
       nil ->
-        socket
+        missing_open_note(socket)
 
       fresh ->
         located = Notes.located_for_save(note, fresh)
@@ -1262,24 +1256,23 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
       # The row is gone (trashed). Do not write the old path: the file is not
       # this note any more, and something else may live there now.
       nil ->
-        socket
-        |> assign(:note, nil)
-        |> assign(:conflict, false)
-        |> assign(:remote_change, false)
-        |> put_flash(:info, gettext("That note is no longer on disk."))
-        |> load_workspace()
-        |> push_patch(to: Paths.vault(vault.slug))
+        missing_open_note(socket)
 
       fresh ->
         located = Notes.located_for_save(note, fresh)
 
         case Notes.update_content(vault, located, content, opts) do
           {:ok, saved} ->
+            # Leaf compares edits with its last saved text. Without this,
+            # undoing to the opening text after autosave reports dirty: false.
+            send_update(Leaf, id: editor_id(saved), action: :mark_saved, content: saved.content)
+
             socket
             |> assign(:note, saved)
             |> assign(:save_status, :saved)
             |> assign(:note_error, nil)
             |> assign(:conflict, false)
+            |> assign(:remote_change, false)
             # The link index just changed, so the panels that read it are stale.
             |> assign_note_links()
             |> load_sidebar_counts()
@@ -1365,7 +1358,10 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
           socket
           |> assign(:rescan_report, report)
           |> load_workspace()
-          |> reload_open_note()
+          # Rescan refreshes the index. Only Reload may discard a draft.
+          |> follow_open_note()
+          |> assign_note_links()
+          |> assign_trail()
 
         {:noreply,
          put_flash(
@@ -1388,18 +1384,27 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
   defp reload_open_note(%{assigns: %{note: nil}} = socket), do: socket
 
   defp reload_open_note(socket) do
-    case Notes.get_note(socket.assigns.vault.uuid, socket.assigns.note.uuid) do
-      nil ->
-        socket
-        |> assign(:note, nil)
-        |> put_flash(:info, gettext("That note is no longer on disk."))
-        |> push_patch(to: Paths.vault(socket.assigns.vault.slug))
+    %{vault: vault, note: note} = socket.assigns
 
-      note ->
-        # This action explicitly replaces the buffer, unlike a same-note
-        # navigation or a move, so take the new hash along with its content.
-        socket |> load_note(note) |> push_editor_content(note)
+    with %Note{} = fresh <- Notes.get_note(vault.uuid, note.uuid),
+         {:ok, loaded} <- Notes.reload_from_disk(vault, fresh) do
+      socket |> load_note(loaded) |> push_editor_content(loaded) |> assign_trail()
+    else
+      nil ->
+        missing_open_note(socket)
+
+      {:error, reason} ->
+        assign(socket, :note_error, error_message(reason))
     end
+  end
+
+  defp missing_open_note(socket) do
+    socket
+    |> assign(:note, nil)
+    |> assign(:conflict, false)
+    |> assign(:remote_change, false)
+    |> put_flash(:info, gettext("That note is no longer on disk."))
+    |> push_patch(to: Paths.vault(socket.assigns.vault.slug))
   end
 
   # Assigning `@content` is not enough to change what is on screen. Leaf's
@@ -1409,9 +1414,8 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
   #
   # Opening a *different* note does not come through here: `editor_id/1` is
   # per-note, so that mounts a fresh component which renders the new content on
-  # its own. This is the same-note case — **Discard mine, reload** and a rescan
-  # that changed the file underneath — where the component is already mounted
-  # and holding the old buffer.
+  # its own. On explicit reload the component is still mounted and holding
+  # the old buffer.
   #
   # `mark_saved` defaults to true, which is what we want: the buffer now matches
   # the bytes on disk, so the editor should read clean rather than claiming

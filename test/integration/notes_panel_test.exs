@@ -410,10 +410,22 @@ defmodule PhoenixKitKnowledgeBase.Integration.NotesPanelTest do
       {:ok, lv, _} = mount_panel(conn, me)
       fire(lv, "open_note", %{"uuid" => open.uuid})
 
-      html = leaf(lv, {:leaf_link_clicked, %{editor_id: "x", target: "Acme plan"}})
+      html =
+        leaf(
+          lv,
+          {:leaf_link_clicked,
+           %{editor_id: NotesPanel.editor_id("panel", open), target: "Acme plan"}}
+        )
+
       assert html =~ NotesPanel.editor_id("panel", plan)
 
-      html = leaf(lv, {:leaf_link_clicked, %{editor_id: "x", target: "Not yet written"}})
+      html =
+        leaf(
+          lv,
+          {:leaf_link_clicked,
+           %{editor_id: NotesPanel.editor_id("panel", plan), target: "Not yet written"}}
+        )
+
       [vault] = vaults()
       created = Notes.get_note_by_title(vault.uuid, "Not yet written")
       assert created.folder_path == "Clients/Acme"
@@ -437,11 +449,11 @@ defmodule PhoenixKitKnowledgeBase.Integration.NotesPanelTest do
       # The buttons are gone, and the events behind them are refused anyway.
       assert fire(lv, "new_note") =~ "You cannot do that here."
       assert fire(lv, "start", %{"what" => "folder"}) =~ "You cannot do that here."
-      leaf(lv, {:leaf_link_clicked, %{editor_id: "x", target: "Sneaky"}})
-      assert length(Notes.list_notes(vault.uuid)) == 1
-
       fire(lv, "open_note", %{"uuid" => note.uuid})
       id = NotesPanel.editor_id("panel", note)
+      leaf(lv, {:leaf_link_clicked, %{editor_id: id, target: "Sneaky"}})
+      assert length(Notes.list_notes(vault.uuid)) == 1
+
       leaf(lv, {:leaf_changed, %{editor_id: id, markdown: "vandalised", html: "", dirty: true}})
       assert file(vault, note) == "original"
     end
@@ -550,9 +562,53 @@ defmodule PhoenixKitKnowledgeBase.Integration.NotesPanelTest do
       fire(lv, "open_note", %{"uuid" => note.uuid})
       id = NotesPanel.editor_id("panel", note)
 
-      html = leaf(lv, {:leaf_changed, %{editor_id: id, markdown: "after", html: "", dirty: true}})
+      lv
+      |> with_target("##{id}")
+      |> render_hook("content_changed", %{markdown: "after", html: "", dirty: true})
+
+      assert_push_event(lv, "leaf-command:" <> ^id, %{action: "mark_saved", content: "after"})
+      html = render(lv)
       assert file(vault, note) == "after"
       assert html =~ "Saved"
+    end
+
+    test "reload takes the file even when the index still has the opening text", %{
+      conn: conn,
+      me: me,
+      vault: vault,
+      note: note
+    } do
+      {:ok, lv, _} = mount_panel(conn, me)
+      fire(lv, "open_note", %{"uuid" => note.uuid})
+      id = NotesPanel.editor_id("panel", note)
+      {:ok, _} = Storage.write_note(vault.directory, note.relative_path, "external")
+      leaf(lv, {:leaf_changed, %{editor_id: id, markdown: "mine", dirty: true}})
+      fire(lv, "reload_note")
+      assert_push_event(lv, "leaf-command:" <> ^id, %{action: "set_content", content: "external"})
+      leaf(lv, {:leaf_changed, %{editor_id: id, markdown: "merged", dirty: true}})
+      assert file(vault, note) == "merged"
+    end
+
+    test "a late link click cannot create a note in another folder", %{
+      conn: conn,
+      me: me,
+      note: note
+    } do
+      {vault, other} = note!(me, "Other", ["CRM", "Clients", "Globex"])
+      {:ok, lv, _} = mount_panel(conn, me)
+      fire(lv, "open_note", %{"uuid" => note.uuid})
+      reconfigure(lv, me, path: ["CRM", "Clients", "Globex"])
+      fire(lv, "open_note", %{"uuid" => other.uuid})
+
+      html =
+        leaf(
+          lv,
+          {:leaf_link_clicked,
+           %{editor_id: NotesPanel.editor_id("panel", note), target: "Old target"}}
+        )
+
+      assert is_nil(Notes.get_note_by_title(vault.uuid, "Old target"))
+      assert html =~ NotesPanel.editor_id("panel", other)
     end
 
     test "a late edit from another note's editor is dropped", %{
@@ -603,7 +659,9 @@ defmodule PhoenixKitKnowledgeBase.Integration.NotesPanelTest do
       assert html =~ "changed somewhere else"
       assert file(vault, note) == "theirs"
 
+      refute_push_event(lv, "leaf-command:" <> id, %{action: "mark_saved"})
       fire(lv, "overwrite_note")
+      assert_push_event(lv, "leaf-command:" <> ^id, %{action: "mark_saved", content: "mine"})
       assert file(vault, note) == "mine"
     end
 
@@ -770,7 +828,14 @@ defmodule PhoenixKitKnowledgeBase.Integration.NotesPanelTest do
       fire(lv, "open_note", %{"uuid" => note.uuid})
 
       Application.put_env(:phoenix_kit_knowledge_base, :authorize, {Hooks, :nobody})
-      html = leaf(lv, {:leaf_link_clicked, %{editor_id: "x", target: "Acme plan"}})
+
+      html =
+        leaf(
+          lv,
+          {:leaf_link_clicked,
+           %{editor_id: NotesPanel.editor_id("panel", note), target: "Acme plan"}}
+        )
+
       refute html =~ NotesPanel.editor_id("panel", plan)
     end
 
