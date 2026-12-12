@@ -1,14 +1,16 @@
 defmodule PhoenixKitKnowledgeBase.GettextCatalogueTest do
   @moduledoc """
-  The notes panel ships translated: Russian and Estonian, for this module's
-  own strings (`default`) and for the Leaf editor inside the panel (`leaf`).
-  A message added without its translations would show English in the middle
-  of a Russian page — this fails first.
+  The module ships translated: Russian and Estonian, for its own strings (the
+  `default` domain). A message added without its translations would show
+  English in the middle of a Russian page — this fails first.
+
+  The Leaf editor's strings are Leaf's to translate, so there is no `leaf`
+  domain here, and a copy of Leaf's catalogue must not come back.
   """
   use ExUnit.Case, async: true
 
   @locales ~w(ru et)
-  @domains ~w(default leaf)
+  @domains ~w(default)
 
   defp entries(path) do
     path
@@ -44,17 +46,7 @@ defmodule PhoenixKitKnowledgeBase.GettextCatalogueTest do
     end
   end
 
-  test "Leaf's catalogue is the one the Leaf in the lock ships, or newer" do
-    shipped = "priv/gettext/leaf.pot" |> entries() |> Enum.map(&elem(&1, 0)) |> MapSet.new()
-
-    upstream =
-      Path.join(Application.app_dir(:leaf), "priv/gettext/leaf.pot")
-      |> entries()
-      |> Enum.map(&elem(&1, 0))
-      |> MapSet.new()
-
-    assert MapSet.subset?(upstream, shipped),
-           "Leaf has strings this module does not translate: " <>
-             inspect(MapSet.difference(upstream, shipped) |> Enum.to_list())
+  test "the module carries no copy of Leaf's catalogue" do
+    assert Path.wildcard("priv/gettext/**/leaf.po*") == []
   end
 end

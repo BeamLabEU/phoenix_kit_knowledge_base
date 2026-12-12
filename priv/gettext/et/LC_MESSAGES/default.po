@@ -137,7 +137,7 @@ msgstr "Siin pole veel märkmeid."
 msgid "No notes here."
 msgstr "Siin pole märkmeid."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2037
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2036
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1584
 #, elixir-autogen, elixir-format
 msgid "Not saved"
@@ -180,7 +180,7 @@ msgstr "Ava „%{title}“"
 msgid "Rename"
 msgstr "Nimeta ümber"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2036
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2035
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1583
 #, elixir-autogen, elixir-format
 msgid "Saved"
@@ -583,7 +583,7 @@ msgstr "Hoidlatesse jaotatud omavahel lingitud markdown-märkmed"
 msgid "Linked markdown notes, organised into vaults."
 msgstr "Omavahel lingitud markdown-märkmed, hoidlatesse jaotatud."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2450
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2449
 #, elixir-autogen, elixir-format
 msgid "Linked mentions (%{count})"
 msgstr "Tagasilingid (%{count})"
@@ -593,7 +593,7 @@ msgstr "Tagasilingid (%{count})"
 msgid "Linked to, but not written yet."
 msgstr "Neile viidatakse, kuid neid pole veel kirjutatud."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2471
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2470
 #, elixir-autogen, elixir-format
 msgid "Links from this note"
 msgstr "Lingid sellest märkmest"
@@ -718,7 +718,7 @@ msgstr "Organisatsiooni hoidlaid veel pole."
 msgid "Nobody else has access."
 msgstr "Kellelgi teisel pole ligipääsu."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2486
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2485
 #, elixir-autogen, elixir-format
 msgid "Not written yet"
 msgstr "Veel kirjutamata"
@@ -756,7 +756,7 @@ msgstr "Siin pole midagi asendatud. Laadi uuesti, et näha nende versiooni — k
 msgid "Nothing here yet."
 msgstr "Siin pole veel midagi."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2454
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2453
 #, elixir-autogen, elixir-format
 msgid "Nothing links here yet."
 msgstr "Siia ei viita veel miski."
@@ -1110,7 +1110,7 @@ msgstr "URL-i lühinimi"
 
 #: lib/phoenix_kit_knowledge_base/vaults.ex:367
 #: lib/phoenix_kit_knowledge_base/vaults.ex:376
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1988
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1987
 #, elixir-autogen, elixir-format
 msgid "Unknown user"
 msgstr "Tundmatu kasutaja"

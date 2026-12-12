@@ -183,8 +183,15 @@ that app; what matters here:
 - `use PhoenixKitWeb, :live_view` installs **core's** Gettext backend. Every
   LiveView here re-`use`s `Gettext, backend: PhoenixKitKnowledgeBase.Gettext`
   after it; without that a `gettext/1` looks in core's catalogue, finds
-  nothing, and shows English. The Leaf editor needs
-  `gettext_backend={PhoenixKitKnowledgeBase.Gettext}` for the same reason.
+  nothing, and shows English.
+- **Leaf's own strings are not translated here**, and Leaf gets no
+  `gettext_backend` from this module. The module used to carry a copy of
+  Leaf's catalogue (a `leaf` domain, ru and et) that had to be re-translated on
+  every Leaf release; shipping the translations is Leaf's job
+  (https://github.com/alexdont/leaf/issues/42). Do not add the copy back, and
+  do not hand Leaf this module's backend without one: Leaf falls back to the
+  `default` domain, so the toolbar comes out English with "Cancel" and "Saved"
+  translated.
 
 **LiveView**
 

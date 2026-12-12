@@ -311,19 +311,14 @@ defmodule PhoenixKitKnowledgeBase.Integration.NotesPanelTest do
   end
 
   describe "in the reader's language" do
-    test "Russian: the panel, the default title, and the editor's own toolbar", %{
-      conn: conn,
-      me: me
-    } do
+    test "Russian: the panel and the default title", %{conn: conn, me: me} do
       {:ok, lv, html} = mount_panel(conn, me, locale: "ru")
       assert html =~ "Только мои"
       assert html =~ "Здесь пока нет заметок."
 
-      html = fire(lv, "new_note")
+      fire(lv, "new_note")
       [vault] = vaults()
       assert [%{title: "Заметка 1"}] = Notes.list_notes(vault.uuid)
-      # The Leaf inside the panel is given this module's catalogue.
-      assert html =~ "Жирный"
 
       fire(lv, "close_note")
       fire(lv, "new_note")

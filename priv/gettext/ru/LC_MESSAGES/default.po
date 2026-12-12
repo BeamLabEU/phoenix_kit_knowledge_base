@@ -138,7 +138,7 @@ msgstr "Здесь пока нет заметок."
 msgid "No notes here."
 msgstr "Здесь нет заметок."
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2037
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2036
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1584
 #, elixir-autogen, elixir-format
 msgid "Not saved"
@@ -181,7 +181,7 @@ msgstr "Открыть «%{title}»"
 msgid "Rename"
 msgstr "Переименовать"
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2036
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2035
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1583
 #, elixir-autogen, elixir-format
 msgid "Saved"
@@ -592,7 +592,7 @@ msgstr "Связанные markdown-заметки, разложенные по 
 msgid "Linked markdown notes, organised into vaults."
 msgstr "Связанные markdown-заметки, разложенные по хранилищам."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2450
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2449
 #, elixir-autogen, elixir-format
 msgid "Linked mentions (%{count})"
 msgstr "Обратные ссылки (%{count})"
@@ -602,7 +602,7 @@ msgstr "Обратные ссылки (%{count})"
 msgid "Linked to, but not written yet."
 msgstr "На них ссылаются, но они ещё не написаны."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2471
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2470
 #, elixir-autogen, elixir-format
 msgid "Links from this note"
 msgstr "Ссылки из этой заметки"
@@ -728,7 +728,7 @@ msgstr "Хранилищ организации пока нет."
 msgid "Nobody else has access."
 msgstr "Больше ни у кого нет доступа."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2486
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2485
 #, elixir-autogen, elixir-format
 msgid "Not written yet"
 msgstr "Ещё не написана"
@@ -766,7 +766,7 @@ msgstr "Здесь ничего не заменено. Перезагрузит�
 msgid "Nothing here yet."
 msgstr "Здесь пока ничего нет."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2454
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2453
 #, elixir-autogen, elixir-format
 msgid "Nothing links here yet."
 msgstr "Сюда пока ничто не ссылается."
@@ -1121,7 +1121,7 @@ msgstr "Адрес (slug)"
 
 #: lib/phoenix_kit_knowledge_base/vaults.ex:367
 #: lib/phoenix_kit_knowledge_base/vaults.ex:376
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1988
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1987
 #, elixir-autogen, elixir-format
 msgid "Unknown user"
 msgstr "Неизвестный пользователь"

@@ -2,14 +2,14 @@ defmodule PhoenixKitKnowledgeBase.Gettext do
   @moduledoc """
   Gettext backend for the knowledge base's own translations.
 
-  The host sets the locale per request; this module only owns the catalogues
-  under `priv/gettext/`:
+  The host sets the locale per request; this module only owns the catalogue
+  under `priv/gettext/`: the `default` domain, this module's own strings (the
+  admin pages, the notes panel, the sidebar tab).
 
-    * `default` — this module's strings (the notes panel, the sidebar tab)
-    * `leaf` — the Leaf editor's strings, for the editor inside the notes
-      panel. Leaf looks its strings up in the `"leaf"` domain of whatever
-      backend it is given, and the panel gives it this one, so a host gets a
-      translated toolbar without adding Leaf's catalogue to its own.
+  The Leaf editor's strings are not here. They are Leaf's to translate
+  (https://github.com/alexdont/leaf/issues/42), and Leaf is given no backend
+  of ours: handing it this one would translate only the few strings the two
+  catalogues happen to share.
 
   Shipped: Russian (`ru`) and Estonian (`et`); English is the source.
   """

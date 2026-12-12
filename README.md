@@ -463,12 +463,13 @@ The module owns its catalogue (`PhoenixKitKnowledgeBase.Gettext`, under
 `priv/gettext/`) and ships **Russian** and **Estonian**; English is the source.
 The host only sets the locale. That covers the admin pages, the notes panel,
 flash and error messages, the rescan report, the permission labels core shows
-on its roles screens, and the Leaf editor's own toolbar (the `leaf` domain,
-handed to Leaf as `gettext_backend`). Two strings stay English for now: the
-module's name on core's Modules page, which core translates only from its own
-catalogue, and the validation messages this module's own changesets define
-(the slug rule, say) — Ecto's standard ones go through core's catalogue, as on
-every core form.
+on its roles screens. Three things stay English for now: the Leaf editor's own
+toolbar and popovers, whose translations belong to Leaf
+([leaf#42](https://github.com/alexdont/leaf/issues/42)); the module's name on
+core's Modules page, which core translates only from its own catalogue; and
+the validation messages this module's own changesets define (the slug rule,
+say) — Ecto's standard ones go through core's catalogue, as on every core
+form.
 
 `mix precommit` fails when a string is added to the code but not extracted, and
 `test/gettext_catalogue_test.exs` fails when a locale misses one.

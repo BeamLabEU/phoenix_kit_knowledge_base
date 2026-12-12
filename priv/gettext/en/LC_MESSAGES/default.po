@@ -137,7 +137,7 @@ msgstr ""
 msgid "No notes here."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2037
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2036
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1584
 #, elixir-autogen, elixir-format
 msgid "Not saved"
@@ -180,7 +180,7 @@ msgstr ""
 msgid "Rename"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2036
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:2035
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1583
 #, elixir-autogen, elixir-format
 msgid "Saved"
@@ -583,7 +583,7 @@ msgstr ""
 msgid "Linked markdown notes, organised into vaults."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2450
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2449
 #, elixir-autogen, elixir-format
 msgid "Linked mentions (%{count})"
 msgstr ""
@@ -593,7 +593,7 @@ msgstr ""
 msgid "Linked to, but not written yet."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2471
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2470
 #, elixir-autogen, elixir-format
 msgid "Links from this note"
 msgstr ""
@@ -718,7 +718,7 @@ msgstr ""
 msgid "Nobody else has access."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2486
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2485
 #, elixir-autogen, elixir-format
 msgid "Not written yet"
 msgstr ""
@@ -756,7 +756,7 @@ msgstr ""
 msgid "Nothing here yet."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2454
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:2453
 #, elixir-autogen, elixir-format
 msgid "Nothing links here yet."
 msgstr ""
@@ -1110,7 +1110,7 @@ msgstr ""
 
 #: lib/phoenix_kit_knowledge_base/vaults.ex:367
 #: lib/phoenix_kit_knowledge_base/vaults.ex:376
-#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1988
+#: lib/phoenix_kit_knowledge_base/web/notes_panel.ex:1987
 #, elixir-autogen, elixir-format
 msgid "Unknown user"
 msgstr ""

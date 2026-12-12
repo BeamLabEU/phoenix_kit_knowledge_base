@@ -1949,7 +1949,6 @@ defmodule PhoenixKitKnowledgeBase.Web.NotesPanel do
         debounce={500}
         readonly={not @can_edit?}
         notify={{__MODULE__, @id}}
-        gettext_backend={PhoenixKitKnowledgeBase.Gettext}
         autofocus={@just_created?}
         script_nonce={PhoenixKitWeb.CSP.nonce(:script) || ""}
         style_nonce={PhoenixKitWeb.CSP.nonce(:style)}
