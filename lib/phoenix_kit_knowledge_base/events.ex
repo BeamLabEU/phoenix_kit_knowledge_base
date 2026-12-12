@@ -27,6 +27,8 @@ defmodule PhoenixKitKnowledgeBase.Events do
 
   alias PhoenixKit.PubSubHelper
 
+  require Logger
+
   @typedoc "A change worth telling other sessions about."
   @type message ::
           {:kb_note_saved, map()}
@@ -114,7 +116,6 @@ defmodule PhoenixKitKnowledgeBase.Events do
     # A host with no PubSub configured must not take a save down with it. The
     # write already succeeded; the only thing lost is the notification.
     error ->
-      require Logger
       Logger.warning("[knowledge_base] could not broadcast #{event}: #{inspect(error)}")
       :ok
   end

@@ -93,7 +93,7 @@ msgstr "Оставить мою"
 #: lib/phoenix_kit_knowledge_base.ex:197
 #: lib/phoenix_kit_knowledge_base/web/index_live.ex:24
 #: lib/phoenix_kit_knowledge_base/web/members_live.ex:42
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:216
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:218
 #, elixir-autogen, elixir-format
 msgid "Knowledge Base"
 msgstr "База знаний"
@@ -362,7 +362,7 @@ msgstr "Название не может содержать %{characters} — э
 msgid "A name cannot start with a dot — that would hide the file."
 msgstr "Название не может начинаться с точки — такой файл станет скрытым."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:493
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:495
 #, elixir-autogen, elixir-format
 msgid "A note already exists at that path. Rename or move it, then restore again."
 msgstr "По этому пути уже есть заметка. Переименуйте или переместите её, затем восстановите снова."
@@ -418,43 +418,43 @@ msgstr "Не удалось изменить роль."
 msgid "Could not create the vault: %{reason}"
 msgstr "Не удалось создать хранилище: %{reason}"
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:462
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:464
 #, elixir-autogen, elixir-format
 msgid "Could not delete that folder."
 msgstr "Не удалось удалить папку."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:406
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:408
 #, elixir-autogen, elixir-format
 msgid "Could not delete that note."
 msgstr "Не удалось удалить заметку."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:513
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:515
 #, elixir-autogen, elixir-format
 msgid "Could not delete that permanently."
 msgstr "Не удалось удалить навсегда."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:522
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:524
 #, elixir-autogen, elixir-format
 msgid "Could not empty the trash."
 msgstr "Не удалось очистить корзину."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:689
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:691
 #, elixir-autogen, elixir-format
 msgid "Could not move that folder to the trash."
 msgstr "Не удалось переместить папку в корзину."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:644
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:646
 #, elixir-autogen, elixir-format
 msgid "Could not move that folder."
 msgstr "Не удалось переместить папку."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:672
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:674
 #, elixir-autogen, elixir-format
 msgid "Could not move that note to the trash."
 msgstr "Не удалось переместить заметку в корзину."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:428
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:628
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:430
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:630
 #, elixir-autogen, elixir-format
 msgid "Could not move that note."
 msgstr "Не удалось переместить заметку."
@@ -464,7 +464,7 @@ msgstr "Не удалось переместить заметку."
 msgid "Could not remove that member."
 msgstr "Не удалось убрать участника."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:500
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:502
 #, elixir-autogen, elixir-format
 msgid "Could not restore that note."
 msgstr "Не удалось восстановить заметку."
@@ -509,7 +509,7 @@ msgstr "Удалить навсегда"
 msgid "Deleted notes are moved to %{folder} inside the vault, not removed from disk."
 msgstr "Удалённые заметки перемещаются в %{folder} внутри хранилища, а не стираются с диска."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:510
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:512
 #, elixir-autogen, elixir-format
 msgid "Deleted permanently."
 msgstr "Удалено навсегда."
@@ -672,7 +672,7 @@ msgstr "Название"
 msgid "New folder"
 msgstr "Новая папка"
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:238
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:240
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1649
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1650
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1653
@@ -738,8 +738,8 @@ msgstr "Ещё не написана"
 msgid "Note actions"
 msgstr "Действия с заметкой"
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:392
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:669
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:394
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:671
 #, elixir-autogen, elixir-format
 msgid "Note moved to the trash."
 msgstr "Заметка перемещена в корзину."
@@ -914,7 +914,7 @@ msgstr "Исследования"
 msgid "Restore"
 msgstr "Восстановить"
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:483
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:485
 #, elixir-autogen, elixir-format
 msgid "Restored “%{title}”."
 msgstr "Заметка «%{title}» восстановлена."
@@ -994,14 +994,14 @@ msgstr "Название слишком длинное для имени фай�
 msgid "That no longer exists."
 msgstr "Этого больше нет."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:401
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:403
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1315
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1406
 #, elixir-autogen, elixir-format
 msgid "That note is no longer on disk."
 msgstr "Этой заметки больше нет на диске."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:270
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "That note no longer exists."
 msgstr "Этой заметки больше нет."
@@ -1012,8 +1012,8 @@ msgid "That path is not inside the vault."
 msgstr "Этот путь находится вне хранилища."
 
 #: lib/phoenix_kit_knowledge_base/web/members_live.ex:61
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:186
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:202
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:188
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:204
 #, elixir-autogen, elixir-format
 msgid "That vault does not exist, or you do not have access to it."
 msgstr "Такого хранилища нет, или у вас нет к нему доступа."
@@ -1098,7 +1098,7 @@ msgstr "Корзина"
 msgid "Trash (%{count})"
 msgstr "Корзина (%{count})"
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:520
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:522
 #, elixir-autogen, elixir-format
 msgid "Trash emptied."
 msgstr "Корзина очищена."
@@ -1175,7 +1175,7 @@ msgstr "Вы не можете удалить это хранилище."
 msgid "You do not have permission to do that."
 msgstr "У вас нет прав на это действие."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:716
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:718
 #, elixir-autogen, elixir-format
 msgid "You do not have permission to rescan."
 msgstr "У вас нет прав на пересканирование."
@@ -1306,7 +1306,7 @@ msgstr "Назад"
 msgid "That folder was moved or deleted."
 msgstr "Эта папка была перемещена или удалена."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:787
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:789
 #, elixir-autogen, elixir-format
 msgid "This note was deleted by someone else."
 msgstr "Кто-то другой удалил эту заметку."

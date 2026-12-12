@@ -38,6 +38,33 @@ carries its own copy of Leaf's translations.
   `config :leaf, :gettext_backend, MyApp.Gettext` and add Leaf's catalogue to
   its own, as Leaf's README describes.
 
+### Fixed
+
+- **Reload no longer discards a draft and still shows the old text.** Both
+  editors used the cached row after the stale guard saw a file edit. Reload
+  now re-checks the note's current location, reads the file, updates the
+  index when the bytes changed and sends Leaf the actual text; a failed read
+  leaves the conflict unresolved instead of papering over it.
+- **Rescan no longer replaces an open draft.** It used to send the same
+  editor command as an explicit discard. It now follows renames, reports what
+  changed, and preserves the buffer and its original hash; a note the rescan
+  removed from the index closes the editor.
+- **A collaboration room can no longer overwrite an indexed external edit.**
+  A rescan advanced the row's hash and the room reused it on the next flush.
+  The room now keeps its own last loaded or successfully written hash and
+  re-reads the current path on every flush.
+- **Undo after a completed autosave is no longer ignored.** Leaf compared
+  later input against the opening text; each successful write now acknowledges
+  the exact saved Markdown (`:mark_saved`), and a failed write sends none.
+- **A queued wiki-link click can no longer act on a different note.** Both
+  editors now check the originating editor id before navigating or creating,
+  so a click queued for a note that has since been closed is dropped.
+- **Whitespace-only Markdown keeps its bytes in the index.** Ecto treated a
+  whitespace-only `content` as empty; the column now preserves it, including
+  newlines.
+- **PhoenixKit no longer reports this module as 0.1.0.** The `version/0`
+  callback reads the package version from `mix.exs` at compile time.
+
 ## [0.3.0] - 2026-12-05
 
 The note editor works under a host's nonce-based Content-Security-Policy.

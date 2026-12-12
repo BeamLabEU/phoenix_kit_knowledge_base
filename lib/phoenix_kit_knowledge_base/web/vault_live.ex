@@ -73,6 +73,8 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
 
   alias PhoenixKitKnowledgeBase.Schemas.Note
 
+  require Logger
+
   # Prefix only. The live id is per-note (`editor_id/1`) — see there for why
   # that is load-bearing rather than cosmetic.
   @editor_id_prefix "kb-note-editor"
@@ -924,8 +926,6 @@ defmodule PhoenixKitKnowledgeBase.Web.VaultLive do
   #
   # Placed after every real clause: it matches anything.
   def handle_info(message, socket) do
-    require Logger
-
     Logger.debug(
       "[knowledge_base] unhandled message in VaultLive: #{inspect(message, limit: 5, printable_limit: 100)}"
     )

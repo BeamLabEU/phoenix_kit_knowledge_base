@@ -92,7 +92,7 @@ msgstr ""
 #: lib/phoenix_kit_knowledge_base.ex:197
 #: lib/phoenix_kit_knowledge_base/web/index_live.ex:24
 #: lib/phoenix_kit_knowledge_base/web/members_live.ex:42
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:216
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:218
 #, elixir-autogen, elixir-format
 msgid "Knowledge Base"
 msgstr ""
@@ -354,7 +354,7 @@ msgstr ""
 msgid "A name cannot start with a dot — that would hide the file."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:493
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:495
 #, elixir-autogen, elixir-format
 msgid "A note already exists at that path. Rename or move it, then restore again."
 msgstr ""
@@ -410,43 +410,43 @@ msgstr ""
 msgid "Could not create the vault: %{reason}"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:462
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:464
 #, elixir-autogen, elixir-format
 msgid "Could not delete that folder."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:406
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:408
 #, elixir-autogen, elixir-format
 msgid "Could not delete that note."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:513
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:515
 #, elixir-autogen, elixir-format
 msgid "Could not delete that permanently."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:522
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:524
 #, elixir-autogen, elixir-format
 msgid "Could not empty the trash."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:689
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:691
 #, elixir-autogen, elixir-format
 msgid "Could not move that folder to the trash."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:644
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:646
 #, elixir-autogen, elixir-format
 msgid "Could not move that folder."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:672
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:674
 #, elixir-autogen, elixir-format
 msgid "Could not move that note to the trash."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:428
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:628
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:430
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:630
 #, elixir-autogen, elixir-format
 msgid "Could not move that note."
 msgstr ""
@@ -456,7 +456,7 @@ msgstr ""
 msgid "Could not remove that member."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:500
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:502
 #, elixir-autogen, elixir-format
 msgid "Could not restore that note."
 msgstr ""
@@ -501,7 +501,7 @@ msgstr ""
 msgid "Deleted notes are moved to %{folder} inside the vault, not removed from disk."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:510
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:512
 #, elixir-autogen, elixir-format
 msgid "Deleted permanently."
 msgstr ""
@@ -662,7 +662,7 @@ msgstr ""
 msgid "New folder"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:238
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:240
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1649
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1650
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1653
@@ -728,8 +728,8 @@ msgstr ""
 msgid "Note actions"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:392
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:669
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:394
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:671
 #, elixir-autogen, elixir-format
 msgid "Note moved to the trash."
 msgstr ""
@@ -904,7 +904,7 @@ msgstr ""
 msgid "Restore"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:483
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:485
 #, elixir-autogen, elixir-format
 msgid "Restored “%{title}”."
 msgstr ""
@@ -984,14 +984,14 @@ msgstr ""
 msgid "That no longer exists."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:401
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:403
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1315
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1406
 #, elixir-autogen, elixir-format
 msgid "That note is no longer on disk."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:270
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "That note no longer exists."
 msgstr ""
@@ -1002,8 +1002,8 @@ msgid "That path is not inside the vault."
 msgstr ""
 
 #: lib/phoenix_kit_knowledge_base/web/members_live.ex:61
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:186
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:202
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:188
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:204
 #, elixir-autogen, elixir-format
 msgid "That vault does not exist, or you do not have access to it."
 msgstr ""
@@ -1087,7 +1087,7 @@ msgstr ""
 msgid "Trash (%{count})"
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:520
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:522
 #, elixir-autogen, elixir-format
 msgid "Trash emptied."
 msgstr ""
@@ -1164,7 +1164,7 @@ msgstr ""
 msgid "You do not have permission to do that."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:716
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:718
 #, elixir-autogen, elixir-format
 msgid "You do not have permission to rescan."
 msgstr ""
@@ -1295,7 +1295,7 @@ msgstr ""
 msgid "That folder was moved or deleted."
 msgstr ""
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:787
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:789
 #, elixir-autogen, elixir-format
 msgid "This note was deleted by someone else."
 msgstr ""

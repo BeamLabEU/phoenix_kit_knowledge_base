@@ -92,7 +92,7 @@ msgstr "Jäta minu oma"
 #: lib/phoenix_kit_knowledge_base.ex:197
 #: lib/phoenix_kit_knowledge_base/web/index_live.ex:24
 #: lib/phoenix_kit_knowledge_base/web/members_live.ex:42
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:216
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:218
 #, elixir-autogen, elixir-format
 msgid "Knowledge Base"
 msgstr "Teadmusbaas"
@@ -354,7 +354,7 @@ msgstr "Nimi ei tohi sisaldada märke %{characters} — need rikuvad kas failis�
 msgid "A name cannot start with a dot — that would hide the file."
 msgstr "Nimi ei tohi alata punktiga — fail muutuks peidetuks."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:493
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:495
 #, elixir-autogen, elixir-format
 msgid "A note already exists at that path. Rename or move it, then restore again."
 msgstr "Selles asukohas on juba märge. Nimeta see ümber või teisalda ja taasta siis uuesti."
@@ -410,43 +410,43 @@ msgstr "Rolli ei õnnestunud muuta."
 msgid "Could not create the vault: %{reason}"
 msgstr "Hoidlat ei õnnestunud luua: %{reason}"
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:462
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:464
 #, elixir-autogen, elixir-format
 msgid "Could not delete that folder."
 msgstr "Kausta ei õnnestunud kustutada."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:406
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:408
 #, elixir-autogen, elixir-format
 msgid "Could not delete that note."
 msgstr "Märget ei õnnestunud kustutada."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:513
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:515
 #, elixir-autogen, elixir-format
 msgid "Could not delete that permanently."
 msgstr "Seda ei õnnestunud jäädavalt kustutada."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:522
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:524
 #, elixir-autogen, elixir-format
 msgid "Could not empty the trash."
 msgstr "Prügikasti ei õnnestunud tühjendada."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:689
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:691
 #, elixir-autogen, elixir-format
 msgid "Could not move that folder to the trash."
 msgstr "Kausta ei õnnestunud prügikasti teisaldada."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:644
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:646
 #, elixir-autogen, elixir-format
 msgid "Could not move that folder."
 msgstr "Kausta ei õnnestunud teisaldada."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:672
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:674
 #, elixir-autogen, elixir-format
 msgid "Could not move that note to the trash."
 msgstr "Märget ei õnnestunud prügikasti teisaldada."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:428
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:628
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:430
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:630
 #, elixir-autogen, elixir-format
 msgid "Could not move that note."
 msgstr "Märget ei õnnestunud teisaldada."
@@ -456,7 +456,7 @@ msgstr "Märget ei õnnestunud teisaldada."
 msgid "Could not remove that member."
 msgstr "Liiget ei õnnestunud eemaldada."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:500
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:502
 #, elixir-autogen, elixir-format
 msgid "Could not restore that note."
 msgstr "Märget ei õnnestunud taastada."
@@ -501,7 +501,7 @@ msgstr "Kustuta jäädavalt"
 msgid "Deleted notes are moved to %{folder} inside the vault, not removed from disk."
 msgstr "Kustutatud märkmed teisaldatakse hoidla kausta %{folder}, kettalt neid ei eemaldata."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:510
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:512
 #, elixir-autogen, elixir-format
 msgid "Deleted permanently."
 msgstr "Jäädavalt kustutatud."
@@ -662,7 +662,7 @@ msgstr "Nimi"
 msgid "New folder"
 msgstr "Uus kaust"
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:238
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:240
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1649
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1650
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1653
@@ -728,8 +728,8 @@ msgstr "Veel kirjutamata"
 msgid "Note actions"
 msgstr "Märkme toimingud"
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:392
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:669
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:394
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:671
 #, elixir-autogen, elixir-format
 msgid "Note moved to the trash."
 msgstr "Märge teisaldati prügikasti."
@@ -904,7 +904,7 @@ msgstr "Uurimistöö"
 msgid "Restore"
 msgstr "Taasta"
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:483
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:485
 #, elixir-autogen, elixir-format
 msgid "Restored “%{title}”."
 msgstr "„%{title}“ taastati."
@@ -984,14 +984,14 @@ msgstr "See nimi on failinimeks liiga pikk."
 msgid "That no longer exists."
 msgstr "Seda pole enam olemas."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:401
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:403
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1315
 #: lib/phoenix_kit_knowledge_base/web/vault_live.ex:1406
 #, elixir-autogen, elixir-format
 msgid "That note is no longer on disk."
 msgstr "Seda märget pole enam kettal."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:270
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "That note no longer exists."
 msgstr "Seda märget pole enam olemas."
@@ -1002,8 +1002,8 @@ msgid "That path is not inside the vault."
 msgstr "See tee pole hoidla sees."
 
 #: lib/phoenix_kit_knowledge_base/web/members_live.ex:61
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:186
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:202
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:188
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:204
 #, elixir-autogen, elixir-format
 msgid "That vault does not exist, or you do not have access to it."
 msgstr "Seda hoidlat pole olemas või sul pole sellele ligipääsu."
@@ -1087,7 +1087,7 @@ msgstr "Prügikast"
 msgid "Trash (%{count})"
 msgstr "Prügikast (%{count})"
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:520
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:522
 #, elixir-autogen, elixir-format
 msgid "Trash emptied."
 msgstr "Prügikast tühjendati."
@@ -1164,7 +1164,7 @@ msgstr "Sa ei saa seda hoidlat kustutada."
 msgid "You do not have permission to do that."
 msgstr "Sul pole selleks õigust."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:716
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:718
 #, elixir-autogen, elixir-format
 msgid "You do not have permission to rescan."
 msgstr "Sul pole õigust uuesti skannida."
@@ -1295,7 +1295,7 @@ msgstr "Tagasi"
 msgid "That folder was moved or deleted."
 msgstr "See kaust teisaldati või kustutati."
 
-#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:787
+#: lib/phoenix_kit_knowledge_base/web/vault_live.ex:789
 #, elixir-autogen, elixir-format
 msgid "This note was deleted by someone else."
 msgstr "Keegi teine kustutas seda märget."
