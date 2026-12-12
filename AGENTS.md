@@ -148,12 +148,9 @@ that app; what matters here:
 
 **Core's components**
 
-> **The declared constraint is `>= 3.10.0 and < 4.0.0`**: floor 3.10.0 (for
-> `PhoenixKitWeb.CSP`, called directly), ceiling open through every core 3.x. Core caps leaf at a tested minor, so when leaf
-> is ahead of core, **the lock holds leaf back. That is correct; don't loosen
-> this floor to get leaf back** (a floor at or below 2.22.20, whose leaf
-> ceiling is open, lets `mix deps.update --all` "solve" it by backtracking
-> core). Leaf moves once core publishes a release that admits it. Core calls
+> **The declared core constraint is `>= 3.11.0 and < 4.0.0`.** Core 3.11
+> admits `leaf` `~> 0.15`. Keep both requirements open through later
+> minors within their respective major versions. Core calls
 > `migration_module/0` + `migrated_version_runtime/1` / `current_version/0`
 > for module-owned tables — this module's coordinator speaks that. For
 > cross-repo work against a local checkout: `PHOENIX_KIT_PATH=../phoenix_kit`.
@@ -335,16 +332,8 @@ the same for `style-src`). Under such a policy:
   render (the note view in `Web.VaultLive`, and `Web.NotesPanel`) passes
   `script_nonce={PhoenixKitWeb.CSP.nonce(:script) || ""}` and
   `style_nonce={PhoenixKitWeb.CSP.nonce(:style)}`.
-- **Render Leaf as `<.live_component module={Leaf}>`.** `style_nonce` is Leaf
-  0.13.5 and is not required (core 3.10 itself still admits Leaf back to 0.4,
-  so a host's lock may hold an older one): through the live component an older Leaf ignores the assign, without a
-  warning, and puts `script_nonce` on both tags. `<Leaf.leaf_editor
-  style_nonce={…}>` declares its attributes and warns on Leaf before 0.13.5,
-  which fails `--warnings-as-errors`.
-- **Core's `PhoenixKitWeb.CSP` is called directly.** Until 0.3.0 the floor
-  was core 3.5 and a `Web.CSP` wrapper feature-detected it; the floor is 3.10
-  now and the wrapper is gone. With no policy configured `nonce/1` is `nil`
-  and the markup is as without one.
+- **Render Leaf as `<.live_component module={Leaf}>`.** Both render sites
+  pass separate style and script nonces from `PhoenixKitWeb.CSP`.
 - **The vault page renders Leaf on the first (dead) render** of
   `…/notes/:id`, where the nonces are the ones core's plug read from the
   request, and again once connected, where core's admin live session and the
@@ -358,8 +347,7 @@ the same for `style-src`). Under such a policy:
 Guarded by `test/csp_inline_tags_test.exs` (sources: inline tags, handlers,
 both attributes on every Leaf render) and
 `test/integration/csp_nonce_test.exs` (the rendered pages with and without
-nonces; skipped, visibly, where the installed Leaf has no `style_nonce` —
-and, being `:integration`, not run without a database).
+nonces, run with a test database).
 
 ## Why there are no transactions
 

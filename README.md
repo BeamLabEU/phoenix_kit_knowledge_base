@@ -37,10 +37,9 @@ mix phoenix_kit.update    # creates the five phoenix_kit_kb_* index tables
 Enable **Knowledge Base** on the admin Modules page and grant the
 `knowledge_base` permission to the roles that should have it.
 
-Nothing else is asked of the host. The editor is [Leaf](https://hex.pm/packages/leaf)
-— the same one PhoenixKit uses elsewhere — and rendering goes through core's MDEx
-+ sanitizer. This module ships **no JavaScript**: no compiler entry, no script
-tag, no `app.js` import.
+Knowledge Base requires `phoenix_kit` `>= 3.11.0 and < 4.0.0` and
+[Leaf](https://hex.pm/packages/leaf) `~> 0.15`. Core provides Markdown
+rendering and sanitization. This module ships **no JavaScript**.
 
 > **How Leaf's JS arrives.** Through core, not this module: core copies the
 > installed Leaf's `leaf.js` into the host's `priv/static/assets/vendor/lib/`
@@ -56,11 +55,9 @@ Under a nonce-based Content-Security-Policy the editor is given the page's
 nonces (`config :phoenix_kit, csp_nonce_assign_key: …`, see core's
 `guides/content-security-policy.md`). In the browser pipeline, run the plug that assigns
 the request nonces before `PhoenixKitWeb.Plugs.Integration` so the first
-HTTP render can use them. A style nonce needs Leaf 0.13.5 or later, both the
-Hex package and the `leaf.js` the page serves (core 3.10 still admits an
-older Leaf, so check the lock): with a style nonce Leaf hands its inline styles to the hook, so an older
-`leaf.js` leaves the editor without its height. An older Leaf package has one nonce, the script one, for
-both of its inline tags.
+HTTP render can use them. Serve the `leaf.js` that matches the
+installed package. With a style nonce, Leaf’s hook applies inline styles
+including the editor height.
 
 ## The storage model
 
@@ -242,13 +239,9 @@ one `CRM` vault with a folder per client.
 - **A link to the whole vault**, with `vault_link={true}` (off by default): a
   button that opens the vault on the admin pages, shown only to someone who may
   open it there (the `knowledge_base` permission and a role on the vault).
-- **The editor.** With Leaf 0.11 or later (its `notify` option) the panel
-  edits with Leaf: formatting, `[[`/`#` autocomplete. With an older Leaf —
-  which Leaf you get is capped by `phoenix_kit`'s own requirement, and 3.10
-  still admits Leaf back to 0.6 — it edits with a plain markdown textarea
-  instead: the same autosave, the same guard against overwriting a change made
-  elsewhere (and the same "Take theirs / Keep mine" choice), read-only without
-  edit access. It never sends the editor's messages to your page either way.
+- **The editor.** The panel uses Leaf for formatting and `[[`/`#`
+  autocomplete. It handles editor messages, autosaves and conflicts
+  inside the panel and stays read-only without edit access.
 - **Drag and drop** in the panel's folder tree is core's `MediaDragDrop` hook.
   Since `phoenix_kit` 3.6 that hook is in core's admin bundle, which a public
   page fetches the first time the tree mounts for someone who may edit — so

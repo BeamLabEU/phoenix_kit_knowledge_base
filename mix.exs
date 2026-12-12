@@ -77,13 +77,8 @@ defmodule PhoenixKitKnowledgeBase.MixProject do
       # SchemaPrefix, the MarkdownEditor LiveComponent and the migration
       # helpers this module's coordinator calls
       # (`Migrations.Postgres.Helpers.uuid_v7_call/1`).
-      # Floor 3.10.0: `PhoenixKitWeb.CSP`, whose nonces both Leaf renders
-      # take (called directly, no feature detection). Ceiling open through
-      # every core 3.x. Do not lower the
-      # floor to move a transitive dep (leaf): cores up to 2.22.20 declare leaf
-      # with an open ceiling, so a low floor lets `mix deps.update --all`
-      # backtrack core instead of holding leaf back.
-      pk_dep(:phoenix_kit, ">= 3.10.0 and < 4.0.0"),
+      # PhoenixKit 3.11 is the first core release that allows Leaf 0.15.
+      pk_dep(:phoenix_kit, ">= 3.11.0 and < 4.0.0"),
 
       # Markdown -> HTML for note rendering. Core already depends on MDEx and
       # pins the version; this constraint only has to agree with it.
@@ -99,15 +94,9 @@ defmodule PhoenixKitKnowledgeBase.MixProject do
       # This module's own translations (`PhoenixKitKnowledgeBase.Gettext`):
       # each module owns its catalogue, the host only sets the locale.
       {:gettext, "~> 1.0"},
-      # Alex Dontsov's Leaf — the markdown editor PhoenixKit itself uses. Core
-      # already vendors its JS into `phoenix_kit.js` and registers the hook on
-      # `window.PhoenixKitHooks`, so this needs no host setup; the dependency is
-      # declared because this module calls `Leaf` directly rather than relying
-      # on it arriving transitively through core. Floor 0.6.1: `Leaf.Collab`
-      # (0.6.0) and `wiki_links: %{follow: :click}` (0.6.1) are used
-      # unconditionally. The notes panel's Leaf editor needs 0.11 (`notify`)
-      # and falls back to a textarea below it, so that is not a floor.
-      pk_dep(:leaf, ">= 0.6.1 and < 1.0.0"),
+      # The vault and notes panel use Leaf directly. Core loads the
+      # installed package's JavaScript through window.PhoenixKitHooks.
+      pk_dep(:leaf, "~> 0.15"),
       {:phoenix_live_view, "~> 1.1"},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},

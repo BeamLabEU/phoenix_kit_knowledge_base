@@ -53,9 +53,7 @@ defmodule PhoenixKitKnowledgeBase.LeafContractTest do
     assert NotesPanel.leaf_notify?()
   end
 
-  # `follow: :click` (0.6.1) and `Leaf.Collab` (0.6.0) are used unconditionally,
-  # so the declared requirement must not admit anything older.
-  test "the declared Leaf requirement admits the lock and nothing before 0.6.1" do
+  test "the Leaf requirement admits the lock and 0.x releases from 0.15" do
     case List.keyfind(Mix.Project.config()[:deps], :leaf, 0) do
       # `LEAF_PATH` set: a local checkout, no requirement to check.
       {:leaf, opts} when is_list(opts) ->
@@ -64,9 +62,10 @@ defmodule PhoenixKitKnowledgeBase.LeafContractTest do
       dep ->
         requirement = elem(dep, 1)
         assert Version.match?(leaf_version(), requirement)
-        assert Version.match?("0.6.1", requirement)
-        refute Version.match?("0.6.0", requirement)
-        refute Version.match?("0.5.1", requirement)
+        assert Version.match?("0.15.0", requirement)
+        assert Version.match?("0.99.0", requirement)
+        refute Version.match?("0.14.99", requirement)
+        refute Version.match?("1.0.0", requirement)
     end
   end
 

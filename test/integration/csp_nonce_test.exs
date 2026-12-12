@@ -21,14 +21,6 @@ defmodule PhoenixKitKnowledgeBase.Integration.CSPNonceTest do
   @endpoint PhoenixKitKnowledgeBase.Test.Endpoint
   @path ["CRM", "Clients", "Acme"]
 
-  # Leaf's `style_nonce` (0.13.5) is newer than the module's Leaf floor, and
-  # core 3.10 still admits an older Leaf: the tests are skipped, visibly, where
-  # it is missing.
-  @leaf_style_nonce? :style_nonce in Enum.map(
-                       Leaf.__components__().leaf_editor.attrs,
-                       & &1.name
-                     )
-
   setup do
     previous = Application.fetch_env(:phoenix_kit, :csp_nonce_assign_key)
 
@@ -92,10 +84,6 @@ defmodule PhoenixKitKnowledgeBase.Integration.CSPNonceTest do
   end
 
   describe "with the host's nonces" do
-    if not @leaf_style_nonce? do
-      @describetag skip: "the installed Leaf has no style_nonce"
-    end
-
     @nonces %{"style" => ["style-n0nce"], "script" => ["script-n0nce"]}
 
     test "the first render of a note carries them", %{me: me, vault: vault, first: first} do
