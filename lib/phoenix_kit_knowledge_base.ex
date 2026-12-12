@@ -98,7 +98,7 @@ defmodule PhoenixKitKnowledgeBase do
   ## Installation
 
       # host mix.exs
-      {:phoenix_kit_knowledge_base, "~> 0.3"}
+      {:phoenix_kit_knowledge_base, "~> 0.4"}
 
       # host config
       config :phoenix_kit_knowledge_base,

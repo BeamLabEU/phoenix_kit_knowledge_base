@@ -5,6 +5,39 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-12
+
+The module now requires `phoenix_kit` 3.11 and Leaf 0.15, and no longer
+carries its own copy of Leaf's translations.
+
+### Upgrading
+
+- **Requires `phoenix_kit` 3.11.0 or later** (`>= 3.11.0 and < 4.0.0`) **and
+  Leaf 0.15 or later** (`~> 0.15`). Core 3.11 is the first release that admits
+  Leaf 0.15. A host on an older core stays on 0.3. After
+  `mix deps.update phoenix_kit leaf`, run `mix phoenix_kit.update` as core
+  asks, so the page serves the `leaf.js` of the installed Leaf.
+- **The editor's toolbar and popovers are English in Russian and Estonian**
+  until Leaf ships its own translations
+  ([leaf#42](https://github.com/alexdont/leaf/issues/42)). The module's own
+  pages and the notes panel stay translated.
+
+### Changed
+
+- **`phoenix_kit` floor is 3.11.0 and the Leaf requirement is `~> 0.15`**
+  (it was `>= 0.6.1 and < 1.0.0`).
+- Dependencies updated: phoenix_kit 3.12.0, leaf 0.15.0, phoenix 1.8.18,
+  phoenix_live_view 1.2.16, plug 1.20.6, bandit 1.16.0, and others.
+
+### Removed
+
+- **The module's copy of Leaf's translations** (the `leaf` Gettext domain,
+  Russian and Estonian). It had to be re-translated on every Leaf release.
+  Leaf is no longer given this module's Gettext backend either. A host that
+  wants a translated toolbar today can set
+  `config :leaf, :gettext_backend, MyApp.Gettext` and add Leaf's catalogue to
+  its own, as Leaf's README describes.
+
 ## [0.3.0] - 2026-12-05
 
 The note editor works under a host's nonce-based Content-Security-Policy.
@@ -388,6 +421,7 @@ foundations, follows under its date.
   filename sanitisation, link-resolution tie-breaking, changeset invariants,
   behaviour compliance, route ordering and migration version bookkeeping.
 
+[0.4.0]: https://github.com/BeamLabEU/phoenix_kit_knowledge_base/releases/tag/v0.4.0
 [0.3.0]: https://github.com/BeamLabEU/phoenix_kit_knowledge_base/releases/tag/v0.3.0
 [0.2.0]: https://github.com/BeamLabEU/phoenix_kit_knowledge_base/releases/tag/v0.2.0
 [0.1.0]: https://github.com/BeamLabEU/phoenix_kit_knowledge_base/releases/tag/v0.1.0
