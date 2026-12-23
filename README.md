@@ -37,7 +37,7 @@ mix phoenix_kit.update    # creates the five phoenix_kit_kb_* index tables
 Enable **Knowledge Base** on the admin Modules page and grant the
 `knowledge_base` permission to the roles that should have it.
 
-Knowledge Base requires `phoenix_kit` `>= 3.11.0 and < 4.0.0` and
+Knowledge Base requires `phoenix_kit` `>= 3.13.0 and < 4.0.0` and
 [Leaf](https://hex.pm/packages/leaf) `~> 0.15`. Core provides Markdown
 rendering and sanitization. This module ships **no JavaScript**.
 

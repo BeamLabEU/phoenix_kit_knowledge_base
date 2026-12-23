@@ -78,16 +78,16 @@ defmodule PhoenixKitKnowledgeBaseTest do
   end
 
   describe "wiring" do
-    test "the Hex requirement accepts PhoenixKit 3.x from 3.11 onwards" do
+    test "the Hex requirement accepts PhoenixKit 3.x from 3.13 onwards" do
       case List.keyfind(Mix.Project.config()[:deps], :phoenix_kit, 0) do
         {:phoenix_kit, opts} when is_list(opts) ->
           assert opts[:path]
 
         {:phoenix_kit, requirement} ->
           assert Version.match?(to_string(Application.spec(:phoenix_kit, :vsn)), requirement)
-          assert Version.match?("3.11.0", requirement)
+          assert Version.match?("3.13.0", requirement)
           assert Version.match?("3.99.0", requirement)
-          refute Version.match?("3.10.99", requirement)
+          refute Version.match?("3.12.99", requirement)
           refute Version.match?("4.0.0", requirement)
       end
     end

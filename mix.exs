@@ -77,8 +77,9 @@ defmodule PhoenixKitKnowledgeBase.MixProject do
       # SchemaPrefix, the MarkdownEditor LiveComponent and the migration
       # helpers this module's coordinator calls
       # (`Migrations.Postgres.Helpers.uuid_v7_call/1`).
-      # PhoenixKit 3.11 is the first core release that allows Leaf 0.15.
-      pk_dep(:phoenix_kit, ">= 3.11.0 and < 4.0.0"),
+      # Floor 3.13.0, the core this module is built and tested against
+      # (3.11 was the first core release that allows Leaf 0.15).
+      pk_dep(:phoenix_kit, ">= 3.13.0 and < 4.0.0"),
 
       # Markdown -> HTML for note rendering. Core already depends on MDEx and
       # pins the version; this constraint only has to agree with it.

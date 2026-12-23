@@ -148,8 +148,8 @@ that app; what matters here:
 
 **Core's components**
 
-> **The declared core constraint is `>= 3.11.0 and < 4.0.0`.** Core 3.11
-> admits `leaf` `~> 0.15`. Keep both requirements open through later
+> **The declared core constraint is `>= 3.13.0 and < 4.0.0`.** Core
+> admits `leaf` `~> 0.15` since 3.11. Keep both requirements open through later
 > minors within their respective major versions. Core calls
 > `migration_module/0` + `migrated_version_runtime/1` / `current_version/0`
 > for module-owned tables — this module's coordinator speaks that. For
